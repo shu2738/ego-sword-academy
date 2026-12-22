@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에고소드 아카데미에 입학했다</title>
+<meta name="description" content="스무 자루의 에고 소드와 그 감정을 모은 도감">
+<meta property="og:title" content="에고소드 아카데미에 입학했다">
+<meta property="og:description" content="스무 자루의 에고 소드와 그 감정을 모은 도감">
+<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp">
+<link rel="icon" href="img/shade_weapon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 밤의 무기고. 벽은 먹빛, 빛은 전부 검에서 나온다: --ac 가 지금 보고 있는 에고 소드의 색 */
+:root{--ac:#ee4058;--bg:#0c0c10;--s1:#15151b;--s2:#1e1e26;--line:#ffffff1c;--line2:#ffffff38;--tx:#f3f1ee;--mu:#b4b1b8;
+ --serif:'Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--sans);overflow-x:clip;word-break:keep-all}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4,p{margin:0}h2,h3,h4{font-family:var(--serif);font-weight:800;line-height:1.3}
+.top{position:sticky;top:0;z-index:20;background:#0c0c10ee;border-bottom:1px solid var(--line)}
+.top div{max-width:1280px;margin:auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
+.top b{font:800 17px var(--serif);white-space:nowrap}.top b a{text-decoration:none}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:8px 14px;text-decoration:none;color:var(--mu);font-size:15px;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{color:var(--tx)}nav a.on{color:var(--tx);border-color:var(--ac)}
+.page{display:none}.page.on{display:block}.w{max-width:1280px;margin:auto;padding:0 24px}
+
+/* 홈 */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 76% 45%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 72%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:52px;padding-bottom:60px}
+.hero h1 img{width:min(620px,100%);height:auto;margin-left:-14px}
+.hero p{font:400 20px/1.8 var(--serif);max-width:30em;margin:26px 0 30px;color:#e2dfdc}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:700;background:var(--ac);color:#0c0c10}
+.btn:hover{filter:brightness(1.12)}.btn.g{background:none;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}.btn.g:hover{background:var(--s2)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.cover{position:relative;width:min(400px,100%);justify-self:end;aspect-ratio:811/1216;box-shadow:0 0 90px color-mix(in srgb,var(--ac) 40%,transparent)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.cover img.on{opacity:1}
+
+/* 진열대 */
+.rack{background:linear-gradient(#111116,#0c0c10);border-block:1px solid var(--line);padding:44px 0 34px}
+.rack h2{font-size:30px}.rack .w>p{color:var(--mu);margin:6px 0 0}
+.rail{display:grid;grid-template-columns:repeat(10,auto);justify-content:space-between;gap:34px 12px;padding:34px 24px 14px;max-width:1280px;margin:auto}
+.sw{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.sw i{display:flex;align-items:center;justify-content:center;height:290px;min-width:64px}
+.sw img{max-height:290px;max-width:138px;width:auto;height:auto;object-fit:contain;transition:transform .3s,filter .3s;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 45%,transparent))}
+.sw:hover img,.sw:focus-visible img{transform:translateY(-10px);filter:drop-shadow(0 0 16px var(--c))}
+.sw b{font:700 15px var(--serif)}.sw small{display:block;font:400 13px var(--sans);color:var(--c)}
+
+.start{padding-top:72px;padding-bottom:88px}.start>h2{font-size:30px}.start>p{color:var(--mu);margin:6px 0 26px;max-width:44em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.three button{text-align:left;background:var(--s1);border-top:3px solid var(--c);display:flex;flex-direction:column}
+.three img{width:100%;height:auto}.three div{padding:18px 20px 24px}.three h3{font-size:24px}.three h3 span{font:500 15px var(--sans);color:var(--c);margin-left:8px}
+.three p{color:#d6d3d8;margin-top:6px}.three button:hover{background:var(--s2)}
+
+/* 도감 */
+.ph{padding-top:48px;padding-bottom:26px}.ph h2{font-size:clamp(30px,4vw,42px)}.ph p{color:var(--mu);margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.chip{min-height:44px;padding:0 16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mu);font-size:15px}
+.chip:hover{color:var(--tx)}.chip[aria-pressed=true]{background:var(--tx);color:#0c0c10;font-weight:700;box-shadow:none}
+.tools input{flex:1 1 200px;max-width:320px;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line2);background:var(--s1);color:var(--tx);font:inherit;margin-left:auto}
+.grp{margin-bottom:52px}.grp h3{font-size:22px;margin-bottom:16px}.grp h3 span{font:400 15px var(--sans);color:var(--mu);margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:22px}
+.pc{text-align:left}.pc .im{overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
+.pc img{width:100%;height:auto}.pc:hover .im{box-shadow:0 0 0 1px var(--c),0 0 34px color-mix(in srgb,var(--c) 45%,transparent)}
+.pc>span{display:flex;align-items:baseline;gap:10px;padding-top:10px}.pc h4{font-size:19px}.pc em{font-style:normal;font-size:15px;color:var(--c)}.pc small{font-size:14px;color:var(--mu);margin-left:auto;text-align:right}
+.none{color:var(--mu);padding:30px 0 90px}
+
+/* 무기 */
+.arms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:90px}
+.arm{background:var(--bg);padding:30px 16px 22px;text-align:center;transition:background .25s}
+.arm i{display:flex;height:400px;align-items:center;justify-content:center}.arm img{max-height:400px;max-width:94%;object-fit:contain;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 50%,transparent))}
+.arm:hover{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 24%,var(--bg)),var(--bg))}
+.arm h3{font-size:20px;margin-top:18px}.arm p{font-size:15px;color:var(--mu)}.arm p b{color:var(--c);font-weight:500}
+
+/* 상세 */
+dialog{padding:0;border:0;background:#101015;color:var(--tx);width:min(1080px,100vw);max-width:none;max-height:100svh;overflow:auto;border-top:3px solid var(--ac)}
+dialog::backdrop{background:#050508e0}
+.x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border-radius:50%;background:#0c0c10d9;box-shadow:inset 0 0 0 1px var(--line2);font-size:18px}
+#dImg{width:100%;height:auto;max-height:60svh;aspect-ratio:1216/832;object-fit:contain;background:#000}
+.emo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:12px 16px}
+.emo button{font-size:14px;color:var(--mu);line-height:1.4}.emo i{display:block;aspect-ratio:200/137;background-size:1200% 100%;margin-bottom:4px;box-shadow:0 0 0 1px var(--line)}
+.emo button[aria-pressed=true]{color:var(--tx);font-weight:700}.emo button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--ac)}
+.inf{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:30px;padding:18px 28px 28px;align-items:center}
+.inf h2{font-size:34px}.inf h2 span{font:500 18px var(--sans);color:var(--ac);margin-left:10px}
+dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 16px;margin:16px 0 0}dt{color:var(--mu)}dd{margin:0}
+.inf>img{max-height:250px;margin:auto;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ac) 60%,transparent))}
+.nx{display:flex;gap:10px;padding:0 28px 28px}.nx .btn{flex:1;justify-content:center}
+#lb{width:fit-content;background:#000;border:0;overflow:hidden}#lb img{max-width:100vw;max-height:100svh;width:auto;height:auto;cursor:zoom-out}#lb .x{position:absolute;right:12px;top:12px;margin:0;float:none}
+footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--mu);font-size:14px}
+@media(max-width:1100px){.rail{display:flex;justify-content:flex-start;gap:26px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}.sw{flex:none}}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:34px;padding-top:30px}.cover{justify-self:center;width:min(320px,86%)}.three{grid-template-columns:1fr}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}.tools input{margin-left:0;max-width:none}}
+@media(max-width:600px){.w{padding-inline:16px}.top div{padding:0 16px;gap:10px}.top b{display:none}nav{margin:auto}.hero p{font-size:18px}.rail{padding-inline:16px}.sw i{height:240px}.sw img{max-height:240px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.pc small{display:none}.pc h4{font-size:17px}.arms{grid-template-columns:repeat(2,minmax(0,1fr))}.arm i{height:270px}.arm img{max-height:270px}
+ .emo{grid-template-columns:repeat(4,minmax(0,1fr))}.inf{grid-template-columns:1fr;padding:10px 18px 22px}.inf>img{display:none}.nx{padding:0 18px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div><b><a href="#home">에고소드 아카데미</a></b><nav aria-label="페이지"><a href="#home">홈</a><a href="#swords">에고 소드</a><a href="#arms">무기</a></nav></div></header>
+<main>
+<section class="page" id="p-home">
+  <div class="hero"><div class="w">
+    <div><h1><img src="img/logo.webp" width="1106" height="386" alt="에고소드 아카데미에 입학했다"></h1>
+      <p>모든 학생이 저마다의 에고 소드를 지닌 아카데미. 쟁탈제가 열리고, 마족이 다가온다. 당신의 손에 들어올 검은 누구일까.</p>
+      <div class="row"><a class="btn" href="#swords">에고 소드 보기</a><a class="btn g" href="#arms">무기 보기</a></div></div>
+    <div class="cover" id="cover" role="img" aria-label="쉐이드, 리리엘, 제피, 그라비, 리치가 차례로 나오는 표지"></div>
+  </div></div>
+  <div class="rack"><div class="w"><h2>스무 자루의 에고 소드</h2><p>무기를 누르면 그 안에 깃든 에고를 만날 수 있어요.</p></div><div class="rail" id="rail" tabindex="0" aria-label="무기 진열대"></div></div>
+  <div class="w start"><h2>처음 손에 쥐는 검</h2><p>이야기는 이 세 자루 중 하나와 함께 시작돼요.</p><div class="three" id="three"></div></div>
+</section>
+<section class="page" id="p-swords"><div class="w"><div class="ph"><h2>에고 소드 도감</h2><p>카드를 누르면 감정별 그림 열두 장을 볼 수 있어요.</p>
+  <div class="tools"><div class="row" id="chips"></div><input id="q" type="search" placeholder="이름이나 속성으로 찾기" aria-label="이름이나 속성으로 찾기"></div></div><div id="groups"></div></div></section>
+<section class="page" id="p-arms"><div class="w"><div class="ph"><h2>무기</h2><p>에고가 깃든 스무 가지 무기예요. 누르면 깃든 에고를 볼 수 있어요.</p></div><div class="arms" id="armGrid"></div></div></section>
+</main>
+<footer>에고소드 아카데미에 입학했다</footer>
+
+<dialog id="dlg" aria-labelledby="dName"><button class="x" data-close aria-label="닫기">✕</button>
+  <button id="dBig" aria-label="그림 크게 보기" style="display:block;width:100%;cursor:zoom-in"><img id="dImg" alt="" width="1216" height="832"></button>
+  <div class="emo" id="emo"></div>
+  <div class="inf"><div><h2 id="dName"></h2><dl id="dl"></dl></div><img id="dArm" alt=""></div>
+  <div class="nx"><button class="btn g" id="prev">이전</button><button class="btn g" id="next">다음</button></div></dialog>
+<dialog id="lb" aria-label="크게 보기"><button class="x" data-close aria-label="닫기">✕</button><img id="lbImg" alt=""></dialog>
+<script>
+{
+const G={s:'시작 에고 소드',a:'아카데미 에고 소드',m:'마족 에고 소드'};
+// id, 이름, 구분, 속성, 색, 무기, 성격, 능력
+const D=[
+['lil','리리엘','s','빛','#f6cf68','레이피어','단정하고 원칙적이다. 주인에게 높은 기준을 요구한다','정화, 빠른 베기, 마족 특효'],
+['shade','쉐이드','s','어둠','#ee4058','장검','츤데레. 냉소적이고 속내를 숨긴다. 비밀이 많다','그림자 이동, 은신 베기, 속성 흡수'],
+['erin','에린','s','진화','#cfc6ff','장검','처음엔 무기력하고 투덜댄다. 점점 주인을 믿는다','처음엔 없음. 주인의 성장에 따라 속성이 정해진다'],
+['glacia','글라시아','a','얼음','#8fd0ff','장검','무표정하고 차갑지만 주인에게만 약하다'],
+['igni','이그니','a','불','#ff7a3c','대검','성급하고 말이 빠르다'],
+['gaien','가이엔','a','대지','#e0ab55','코피스','느긋하고 노인처럼 말한다'],
+['volt','볼트','a','번개','#ffd84a','창','장난기 많고 경쟁심이 세다'],
+['zephy','제피','a','바람','#86e27c','활','자유분방하고 구속을 싫어한다'],
+['aqua','아쿠아','a','물','#55c8f5','레이피어','온화하고 걱정이 많다'],
+['venom','베놈','a','독','#b3e05a','단검','비꼬는 말투에 속은 따뜻하다'],
+['morphe','모르페','a','꿈','#f0a8e0','단검','몽환적이고 졸린 말투다'],
+['astra','아스트라','a','별','#7fa8ff','장검','당당하고 사명감이 강하다'],
+['gravi','그라비','a','중력','#b678ff','도끼','무뚝뚝하고 힘이 세다'],
+['silva','실바','a','숲','#a4d06a','지팡이','우아하고 살짝 오만하다'],
+['bloodia','블러디아','a','혈','#ff5a70','낫','호전적이고 피를 탐한다'],
+['chrono','크로노','a','시간','#e2b56c','머스킷','오래 산 현자 말투다'],
+['space','스페이스','a','공간','#9a78ff','마도서','지적이고 논리적이다'],
+['magma','마그마','m','염화','#ff8a3a','대검','낙천적이고 장난을 좋아한다'],
+['lethe','레테','m','망각','#c4c8d8','장검','자꾸 세부를 잊는다'],
+['lich','리치','m','연옥','#4fe6d8','랜턴','말투가 아이 같고 에고를 매우 아낀다']];
+const EM=[['base','기본'],['smile','미소'],['surprise','놀람'],['sad','슬픔'],['angry','화남'],['shy','부끄'],['question','의문'],['fear','두려움'],['disgust','경멸'],['kiss','키스'],['injury','상처'],['love','애정']];
+const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp`,root=document.documentElement.style;
+const col=c=>root.setProperty('--ac',c);
+
+/* 표지: 1초마다 바로 넘어감 */
+const CV=['shade','lil','zephy','gravi','lich'].map(k=>D.find(d=>d[0]===k));let cv=0;
+$('cover').innerHTML=CV.map((d,i)=>`<img src="img/cover_${d[0]}.webp" alt="" class="${i?'':'on'}">`).join('');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||page!=='home'||dlg.open)return;const im=$('cover').children;if(!im[(cv+1)%5].complete)return;im[cv].className='';cv=(cv+1)%5;im[cv].className='on';col(CV[cv][4])},1000);
+
+let page='home';const PG=['home','swords','arms'];
+function route(){page=location.hash.slice(1);if(!PG.includes(page))page='home';PG.forEach(p=>$('p-'+p).classList.toggle('on',p===page));
+ document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+page;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});col(page==='home'?CV[cv][4]:'#ee4058');scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+$('rail').innerHTML=D.map((d,i)=>`<button class="sw" data-k="${d[0]}" style="--c:${d[4]}"><i><img src="${src(d,'weapon')}" alt=""></i><span><b>${d[1]}</b><small>${d[3]}</small></span></button>`).join('');
+$('three').innerHTML=D.slice(0,3).map(d=>`<button data-k="${d[0]}" style="--c:${d[4]}"><img src="${src(d,'card')}" alt="${d[1]}" width="720" height="493"><div><h3>${d[1]}<span>${d[3]}</span></h3><p>${d[6]}.</p></div></button>`).join('');
+$('armGrid').innerHTML=D.map(d=>`<button class="arm" data-k="${d[0]}" style="--c:${d[4]}"><i><img src="${src(d,'weapon')}" alt="${d[1]}의 ${d[5]}" loading="lazy"></i><h3>${d[1]}</h3><p><b>${d[3]}</b> · ${d[5]}</p></button>`).join('');
+
+let f='all',list=D,cur=0;
+$('chips').innerHTML=[['all','전체'],['s','시작'],['a','아카데미'],['m','마족']].map(([k,t])=>`<button class="chip" data-f="${k}">${t}</button>`).join('');
+function grid(){const q=$('q').value.trim(),L=D.filter(d=>(f==='all'||d[2]===f)&&(!q||d[1].includes(q)||d[3].includes(q)||d[5].includes(q)));
+ document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ $('groups').innerHTML=Object.keys(G).map(g=>{const m=L.filter(d=>d[2]===g);return m.length?`<div class="grp"><h3>${G[g]}<span>${m.length}자루</span></h3><div class="grid">${m.map(d=>`<button class="pc" data-k="${d[0]}" style="--c:${d[4]}"><div class="im"><img src="${src(d,'card')}" alt="" width="720" height="493" loading="lazy"></div><span><h4>${d[1]}</h4><em>${d[3]}</em><small>${d[5]}</small></span></button>`).join('')}</div></div>`:''}).join('')||'<p class="none">찾는 에고 소드가 없어요. 다른 이름이나 속성으로 찾아보세요.</p>';return L}
+$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;grid()}};$('q').oninput=grid;
+
+const dlg=$('dlg'),lb=$('lb');let em='base';
+function show(e){em=e;const d=list[cur];$('dImg').src=src(d,e);$('dImg').alt=d[1]+' '+EM.find(x=>x[0]===e)[1];$('emo').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e))}
+function open(i){cur=(i+list.length)%list.length;const d=list[cur];col(d[4]);$('dName').innerHTML=`${d[1]}<span>${d[3]}</span>`;
+ $('dl').innerHTML=[['구분',G[d[2]]],['무기',d[5]],['성격',d[6]],['능력',d[7]]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');$('dArm').src=src(d,'weapon');$('dArm').alt=d[5];
+ $('emo').innerHTML=EM.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${d[0]}_strip.webp);background-position:${k/11*100}% 0"></i>${x[1]}</button>`).join('');
+ const n=list.length;$('prev').textContent='← '+list[(cur-1+n)%n][1];$('next').textContent=list[(cur+1)%n][1]+' →';show('base');if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){list=k.closest('#groups')?grid():D;open(list.findIndex(d=>d[0]===k.dataset.k));return}
+ const c=e.target.closest('[data-close]');if(c||e.target===dlg||e.target===lb||e.target===$('lbImg'))(c?c.closest('dialog'):e.target.closest('dialog')).close()});
+$('emo').onclick=e=>{const b=e.target.closest('[data-e]');if(b)show(b.dataset.e)};
+$('prev').onclick=()=>open(cur-1);$('next').onclick=()=>open(cur+1);
+$('dBig').onclick=()=>{$('lbImg').src=$('dImg').src;$('lbImg').alt=$('dImg').alt;lb.showModal()};
+dlg.onkeydown=e=>{const s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(s){const i=EM.findIndex(x=>x[0]===em);show(EM[(i+s+12)%12][0])}};
+dlg.onclose=()=>col(page==='home'?CV[cv][4]:'#ee4058');
+grid();route();
+}
+</script>
+</body></html>
