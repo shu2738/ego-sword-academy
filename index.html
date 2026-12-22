@@ -4,122 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>에고소드 아카데미에 입학했다</title>
-<meta name="description" content="스무 자루의 에고 소드와 그 감정을 모은 도감">
+<meta name="description" content="모든 학생이 에고 소드를 지닌 아카데미의 명부">
 <meta property="og:title" content="에고소드 아카데미에 입학했다">
 <meta property="og:description" content="스무 자루의 에고 소드와 그 감정을 모은 도감">
-<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp">
+<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp?3">
 <link rel="icon" href="img/shade_weapon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 밤의 무기고. 벽은 먹빛, 빛은 전부 검에서 나온다: --ac 가 지금 보고 있는 에고 소드의 색 */
-:root{--ac:#ee4058;--bg:#0c0c10;--s1:#15151b;--s2:#1e1e26;--line:#ffffff1c;--line2:#ffffff38;--tx:#f3f1ee;--mu:#b4b1b8;
+/* 달밤의 아카데미. 카드 배너의 모양(뾰족한 깃발, 겹선 테두리, 속성 문장)이 사이트 전체의 말투다. 색은 깃발의 주인에게서만 나온다. */
+:root{--ac:#9db4e6;--night:#070a14;--stone:#0f1526;--stone2:#182038;--line:#c3cfe82e;--silver:#c9d3e8;--tx:#f1f3f9;--mu:#b3bdd3;
  --serif:'Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--sans);overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--night);color:var(--tx);font:16px/1.75 var(--sans);overflow-x:clip;word-break:keep-all}
 img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--silver);outline-offset:4px}
 h1,h2,h3,h4,p{margin:0}h2,h3,h4{font-family:var(--serif);font-weight:800;line-height:1.3}
-.top{position:sticky;top:0;z-index:20;background:#0c0c10ee;border-bottom:1px solid var(--line)}
-.top div{max-width:1280px;margin:auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
-.top b{font:800 17px var(--serif);white-space:nowrap}.top b a{text-decoration:none}
-nav{display:flex;gap:4px;margin-left:auto}
-nav a{padding:8px 14px;text-decoration:none;color:var(--mu);font-size:15px;white-space:nowrap;border-bottom:2px solid transparent}
-nav a:hover{color:var(--tx)}nav a.on{color:var(--tx);border-color:var(--ac)}
-.page{display:none}.page.on{display:block}.w{max-width:1280px;margin:auto;padding:0 24px}
+.w{max-width:1240px;margin:auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:#070a14e8;border-bottom:1px solid var(--line);box-shadow:0 4px 0 -3px var(--line)}
+.top .w{height:62px;display:flex;align-items:center;gap:12px}
+.top b{font:800 17px var(--serif);white-space:nowrap}.top b a{display:flex;align-items:center;gap:10px;text-decoration:none}.top svg{width:26px;height:26px;color:var(--silver)}
+nav{display:flex;margin-left:auto;gap:6px}nav a{position:relative;padding:8px 16px;text-decoration:none;color:var(--mu);font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--tx)}nav a.on{color:var(--tx);font-weight:700}
+nav a.on::after{content:"";position:absolute;left:50%;bottom:-13px;width:26px;height:16px;margin-left:-13px;background:var(--silver);clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
+.page{display:none}.page.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700;background:var(--silver);color:#0a0f1e}
+.btn:hover{background:#fff}.btn.g{background:#0a0f1ea6;color:var(--tx);box-shadow:inset 0 0 0 1px #c9d3e880,inset 0 0 0 4px #0a0f1e,inset 0 0 0 5px #c9d3e838}.btn.g:hover{background:var(--stone2)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 
-/* 홈 */
-.hero{--cv:#ee4058;position:relative;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:52px;padding-bottom:60px}
+/* 배경 장면 */
+.sc{position:relative;isolation:isolate;overflow:hidden}
+.sc>.bg{position:absolute;inset:0;z-index:-1;background:var(--im) 50% var(--py,40%)/cover}
+.sc>.bg::after{content:"";position:absolute;inset:0;background:var(--sh)}
+
+/* 정문 */
+.hero{--cv:#ee4058;--im:url(img/bg_gate.webp);--py:30%;--sh:linear-gradient(90deg,#070a14d9,#070a1470 55%,#070a1499),linear-gradient(#070a1400 60%,#070a14)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;min-height:min(880px,calc(100svh - 62px));padding-top:50px;padding-bottom:90px}
 .hero h1{position:relative;width:min(620px,100%);aspect-ratio:1106/386;margin-left:-14px}.hero h1 img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.hero h1 img.on{opacity:1}
-.hero p{font:400 20px/1.8 var(--serif);max-width:30em;margin:26px 0 30px;color:#e2dfdc}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:700;background:var(--ac);color:#0c0c10}
-.btn:hover{filter:brightness(1.12)}.btn.g{background:none;color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}.btn.g:hover{background:var(--s2)}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.cover{position:relative;width:min(400px,100%);justify-self:end;padding:14px;margin:16px;background:#0a0a0e;border:1px solid color-mix(in srgb,var(--cv) 60%,#c9c9d4);
- box-shadow:0 30px 80px #000a,0 0 70px color-mix(in srgb,var(--cv) 26%,transparent),inset 0 0 0 5px #0a0a0e,inset 0 0 0 6px color-mix(in srgb,var(--cv) 34%,transparent)}
+.hero p{font:700 20px/1.9 var(--serif);max-width:28em;margin:26px 0 32px;text-shadow:0 1px 10px #070a14}
+.cover{position:relative;width:min(390px,100%);justify-self:end;padding:14px;margin:16px;background:#0a0a0e;border:1px solid color-mix(in srgb,var(--cv) 60%,#c9c9d4);
+ box-shadow:0 30px 80px #000c,0 0 70px color-mix(in srgb,var(--cv) 26%,transparent),inset 0 0 0 5px #0a0a0e,inset 0 0 0 6px color-mix(in srgb,var(--cv) 34%,transparent)}
 .cover .pic{position:relative;aspect-ratio:811/1216}.cover img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.cover img.on{opacity:1}
 .cover svg{position:absolute;width:84px;height:84px;color:color-mix(in srgb,var(--cv) 72%,#fff);overflow:visible;pointer-events:none}
 .cover .c1{left:-20px;top:-20px}.cover .c2{right:-20px;top:-20px;transform:scaleX(-1)}.cover .c3{left:-20px;bottom:-20px;transform:scaleY(-1)}.cover .c4{right:-20px;bottom:-20px;transform:scale(-1)}
 
-/* 진열대 */
-.rack{background:linear-gradient(#111116,#0c0c10);border-block:1px solid var(--line);padding:44px 0 34px}
-.rack h2{font-size:30px}.rack .w>p{color:var(--mu);margin:6px 0 0}
-.rail{display:grid;grid-template-columns:repeat(10,auto);justify-content:space-between;gap:34px 12px;padding:34px 24px 14px;max-width:1280px;margin:auto}
-.sw{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.sw i{display:flex;align-items:center;justify-content:center;height:290px;min-width:64px}
-.wp{position:relative;display:block}.wp img{display:block;width:auto;height:auto;object-fit:contain}
-.wp .gl{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;max-height:none!important;opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 18px var(--c));pointer-events:none}
-[data-k]:hover .gl,[data-k]:focus-visible .gl{opacity:1}
-.sw img{max-height:290px;max-width:138px}
-.sw b{font:700 15px var(--serif)}.sw small{display:block;font:400 13px var(--sans);color:var(--c)}
+/* 깃발 */
+.rod{display:grid;gap:44px 26px;position:relative}
+.pn{position:relative;display:block;width:100%;text-align:center;padding-top:14px}
+.pn::before{content:"";position:absolute;z-index:2;left:-9px;right:-9px;top:8px;height:7px;background:linear-gradient(#eef2fb,#7d889f 60%,#4c556b);clip-path:polygon(0 50%,6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%)}
+.fl{--cut:polygon(0 0,100% 0,100% calc(100% - var(--t)),50% 100%,0 calc(100% - var(--t)));--t:34px;position:relative;display:block;aspect-ratio:5/8.6;background:color-mix(in srgb,var(--c) 55%,var(--silver));clip-path:var(--cut)}
+.fl i{position:absolute;inset:0 2px 2.6px;background:#0a0f1e;clip-path:var(--cut)}
+.fl i img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fl i::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0f1e00 52%,color-mix(in srgb,var(--c) 22%,#0a0f1ee6) 78%,#0a0f1e)}
+.fl .in{position:absolute;inset:0 8px 11px;background:color-mix(in srgb,var(--c) 50%,transparent);clip-path:polygon(evenodd,0 0,100% 0,100% calc(100% - var(--t)),50% 100%,0 calc(100% - var(--t)),0 0,1px 0,1px calc(100% - var(--t) - .6px),50% calc(100% - 1.3px),calc(100% - 1px) calc(100% - var(--t) - .6px),calc(100% - 1px) 0,0 0)}
+.fl .nm{position:absolute;left:14px;right:14px;bottom:44px}.nm b{display:block;font:800 24px/1.3 var(--serif)}.nm small{font-size:15px;color:color-mix(in srgb,var(--c) 75%,#fff)}
+.fl .cr{width:44px;height:44px;margin:0 auto 6px}
+.pn:hover,.pn:focus-visible{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--c) 75%,transparent))}
 
-.start{padding-top:72px;padding-bottom:88px}.start>h2{font-size:30px}.start>p{color:var(--mu);margin:6px 0 26px;max-width:44em}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.three button{text-align:left;background:var(--s1);border-top:3px solid var(--c);display:flex;flex-direction:column}
-.three img{width:100%;height:auto}.three div{padding:18px 20px 24px}.three h3{font-size:24px}.three h3 span{font:500 15px var(--sans);color:var(--c);margin-left:8px}
-.three p{color:#d6d3d8;margin-top:6px}.three button:hover{background:var(--s2)}
+.hall{--im:url(img/bg_hall.webp);--py:20%;--sh:linear-gradient(#070a14,#070a1470 20%,#070a148c 72%,#070a14)}
+.first{padding:70px 0 96px}.first .w{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:60px;align-items:center}
+h2.big{font-size:clamp(32px,3.6vw,46px)}.lead{font-size:18px;color:#dce3f1;margin-top:14px;max-width:32em}
+.first .rod{grid-template-columns:repeat(3,minmax(0,1fr))}.first .lead+.btn{margin-top:26px}
+.arena{--im:url(img/bg_arena.webp);--py:45%;--sh:linear-gradient(#070a14,#1a110773 22%,#1a11078c 62%,#070a14)}
+.arena .w{padding-top:130px;padding-bottom:130px;text-align:center}.arena .lead{margin-inline:auto;color:#f5ead9}
+.crs{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 12px;max-width:900px;margin:46px auto 0}
+.crs button{padding:4px;width:calc(100%/7 - 11px)}.crs img{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;box-shadow:0 0 0 2px #0a0f1e,0 0 0 3px color-mix(in srgb,var(--c) 70%,#fff)}
+.crs b{display:block;font:800 17px/1.4 var(--serif)}.crs small{font-size:14px;color:#f0e0c8}.crs button:hover img,.crs button:focus-visible img{box-shadow:0 0 0 2px #0a0f1e,0 0 0 3px #fff,0 0 22px 4px var(--c)}
+.demon{--im:url(img/bg_demon.webp);--py:45%;--sh:linear-gradient(#070a14,#1c060a52 24%,#1c060a80 66%,#070a14)}
+.demon .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.72fr);gap:60px;align-items:center;padding-top:110px;padding-bottom:120px}.demon .rod{grid-template-columns:repeat(3,minmax(0,1fr))}.demon .lead{color:#f6dcdc}
 
-/* 도감 */
-.ph{padding-top:48px;padding-bottom:26px}.ph h2{font-size:clamp(30px,4vw,42px)}.ph p{color:var(--mu);margin-top:8px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
-.chip{min-height:44px;padding:0 16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mu);font-size:15px}
-.chip:hover{color:var(--tx)}.chip[aria-pressed=true]{background:var(--tx);color:#0c0c10;font-weight:700;box-shadow:none}
-.tools input{flex:1 1 200px;max-width:320px;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line2);background:var(--s1);color:var(--tx);font:inherit;margin-left:auto}
-.grp{margin-bottom:52px}.grp h3{font-size:22px;margin-bottom:16px}.grp h3 span{font:400 15px var(--sans);color:var(--mu);margin-left:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:22px}
-.pc{text-align:left}.pc .im{overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s}
-.pc img{width:100%;height:auto}.pc:hover .im{box-shadow:0 0 0 1px var(--c),0 0 34px color-mix(in srgb,var(--c) 45%,transparent)}
-.pc>span{display:flex;align-items:baseline;gap:10px;padding-top:10px}.pc h4{font-size:19px}.pc em{font-style:normal;font-size:15px;color:var(--c)}.pc small{font-size:14px;color:var(--mu);margin-left:auto;text-align:right}
-.none{color:var(--mu);padding:30px 0 90px}
-
-/* 무기 */
-.arms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:90px}
-.arm{background:var(--bg);padding:30px 16px 22px;text-align:center}
-.arm i{display:flex;height:400px;align-items:center;justify-content:center}.arm img{max-height:400px;max-width:200px}
-.arm h3{font-size:20px;margin-top:18px}.arm p{font-size:15px;color:var(--mu)}.arm p b{color:var(--c);font-weight:500}
+/* 명부, 무기고 */
+.inner{min-height:100svh;padding-bottom:90px}.inner>.bg{position:fixed;--sh:linear-gradient(#070a14cc,#070a14a6 40%,#070a14d9)}
+.ph{padding-top:62px;padding-bottom:34px;text-align:center}.ph p{color:#dce3f1;margin-top:10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{min-height:46px;padding:0 18px;background:#0a0f1ec7;box-shadow:inset 0 0 0 1px #c9d3e855;color:var(--mu)}.chip:hover{color:var(--tx)}.chip[aria-pressed=true]{background:var(--silver);color:#0a0f1e;font-weight:700}
+.tools input{width:260px;min-height:46px;padding:0 16px;border:1px solid #c9d3e855;border-radius:0;background:#0a0f1ec7;color:var(--tx);font:inherit}.tools input::placeholder{color:var(--mu)}
+.grp{margin-top:34px;margin-bottom:66px}.grp h3{display:flex;align-items:center;gap:20px;font-size:24px;margin-bottom:26px;white-space:nowrap}
+.grp h3::before,.grp h3::after{content:"";flex:1;height:5px;border-block:1px solid var(--line)}
+.grp .rod{display:flex;flex-wrap:wrap;justify-content:center}.grp .pn{width:212px}
+.none{color:var(--mu);padding:30px 0 90px;text-align:center}
+.arms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:34px 20px;padding-top:12px}
+.arm{text-align:center}.nic{position:relative;display:flex;align-items:center;justify-content:center;height:470px;padding:64px 0 26px;border-radius:50% 50% 0 0/34% 34% 0 0;background:radial-gradient(70% 55% at 50% 58%,#26314f,#0c1120 78%);
+ box-shadow:inset 0 0 0 1px #c9d3e87a,inset 0 0 0 7px #0a0f1e,inset 0 0 0 8px #c9d3e833,inset 0 26px 50px #000a}
+.nic::after{content:"";position:absolute;left:-5px;right:-5px;bottom:-9px;height:10px;background:linear-gradient(#8d98b0,#39425a)}
+.wp{position:relative;display:block}.wp img{display:block;width:auto;height:auto;object-fit:contain}.arm .wp img{max-height:370px;max-width:158px}
+.arm[data-k=space] .wp img{max-width:132px}
+.wp .gl{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;max-height:none!important;opacity:0;filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 18px var(--c));pointer-events:none}
+.arm:hover .gl,.arm:focus-visible .gl{opacity:1}
+.arm h3{font-size:21px;margin-top:22px}.arm p{font-size:15px;color:var(--mu)}.arm p b{color:var(--c);font-weight:500}
 
 /* 상세 */
-dialog{padding:0;border:0;background:#101015;color:var(--tx);width:min(1080px,100vw);max-width:none;max-height:100svh;overflow:auto;border-top:3px solid var(--ac)}
-dialog::backdrop{background:#050508e0}
-.x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;border-radius:50%;background:#0c0c10d9;box-shadow:inset 0 0 0 1px var(--line2);font-size:18px}
-#dImg{width:100%;height:auto;max-height:60svh;aspect-ratio:1216/832;object-fit:contain;background:#000}
-.emo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:12px 16px}
+dialog{padding:0;border:0;background:var(--stone);color:var(--tx);width:min(1080px,100vw);max-width:none;max-height:100svh;overflow:auto;box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 60%,var(--silver)),0 0 0 6px #0a0f1e,0 0 0 7px color-mix(in srgb,var(--ac) 40%,transparent)}
+dialog::backdrop{background:#04060de6}
+.x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:3;width:44px;height:44px;background:#0a0f1ed9;box-shadow:inset 0 0 0 1px #c9d3e880;font-size:18px}
+#dImg{width:100%;height:auto;max-height:60svh;aspect-ratio:1216/832;object-fit:contain;background:#05070d}
+.emo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:14px 18px}
 .emo button{font-size:14px;color:var(--mu);line-height:1.4}.emo i{display:block;aspect-ratio:200/137;background-size:1200% 100%;margin-bottom:4px;box-shadow:0 0 0 1px var(--line)}
 .emo button[aria-pressed=true]{color:var(--tx);font-weight:700}.emo button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--ac)}
-.inf{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:30px;padding:18px 28px 28px;align-items:center}
-.inf h2{font-size:34px}.inf h2 span{font:500 18px var(--sans);color:var(--ac);margin-left:10px}
-dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 16px;margin:16px 0 0}dt{color:var(--mu)}dd{margin:0}
-.inf>img{max-height:250px;margin:auto;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ac) 60%,transparent))}
-.nx{display:flex;gap:10px;padding:0 28px 28px}.nx .btn{flex:1;justify-content:center}
-#lb{width:fit-content;background:#000;border:0;overflow:hidden}#lb img{max-width:100vw;max-height:100svh;width:auto;height:auto;cursor:zoom-out}#lb .x{position:absolute;right:12px;top:12px;margin:0;float:none}
-footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--mu);font-size:14px}
-@media(max-width:1100px){.rail{display:flex;justify-content:flex-start;gap:26px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}.sw{flex:none}}
-@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:34px;padding-top:30px}.cover{justify-self:center;width:min(330px,88%)}.three{grid-template-columns:1fr}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}.tools input{margin-left:0;max-width:none}}
-@media(max-width:600px){.w{padding-inline:16px}.top div{padding:0 16px;gap:10px}.top b{display:none}nav{margin:auto}.hero p{font-size:18px}.rail{padding-inline:16px}.sw i{height:240px}.sw img{max-height:240px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.pc small{display:none}.pc h4{font-size:17px}.arms{grid-template-columns:repeat(2,minmax(0,1fr))}.arm i{height:270px}.arm img{max-height:270px;max-width:150px}
+.inf{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:30px;padding:18px 30px 28px;align-items:center}
+.inf h2{display:flex;align-items:center;gap:14px;font-size:34px}.inf h2 img{width:52px;height:52px;border-radius:50%}.inf h2 span{font:500 18px var(--sans);color:color-mix(in srgb,var(--ac) 80%,#fff)}
+dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 16px;margin:18px 0 0}dt{color:var(--mu)}dd{margin:0}
+.inf>img{max-height:250px;margin:auto}
+.nx{display:flex;gap:10px;padding:0 30px 30px}.nx .btn{flex:1}
+#lb{width:fit-content;background:#000;box-shadow:none;overflow:hidden}#lb img{max-width:100vw;max-height:100svh;width:auto;height:auto;cursor:zoom-out}#lb .x{position:absolute;right:12px;top:12px;margin:0;float:none}
+footer{border-top:1px solid var(--line);padding:30px 24px 38px;text-align:center;color:var(--mu);font-size:14px}
+@media(max-width:1000px){.first .w,.demon .w{grid-template-columns:1fr;gap:40px}.demon .w>div:last-child{order:-1}}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:34px;padding-top:30px;padding-bottom:60px}.cover{justify-self:center;width:min(330px,88%)}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){.w{padding-inline:18px}.top b{display:none}nav{margin:auto}.hero p{font-size:18px}.first{padding:50px 0 70px}
+ .rod,.first .rod,.demon .rod{gap:34px 14px}.fl{--t:18px}.fl .in{inset:0 5px 7px}.first .nm b,.demon .nm b{font-size:18px}.first .fl .nm,.demon .fl .nm{left:4px;right:4px;bottom:22px}.first .cr,.demon .cr{width:28px;height:28px;margin-bottom:2px}.first .nm small,.demon .nm small{font-size:14px}
+ .grp .pn{width:calc(50% - 7px)}.grp .nm{bottom:28px}.crs{gap:20px 4px}.crs button{width:calc(25% - 4px)}.crs img{width:52px;height:52px}.crs b{font-size:15px}.arena .w,.demon .w{padding-top:80px;padding-bottom:80px}
+ .tools input{width:100%}.arms{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.nic{height:330px;padding-top:44px}.arm .wp img{max-height:255px;max-width:124px}.arm[data-k=space] .wp img{max-width:98px}
  .emo{grid-template-columns:repeat(4,minmax(0,1fr))}.inf{grid-template-columns:1fr;padding:10px 18px 22px}.inf>img{display:none}.nx{padding:0 18px 22px}}
-.sw[data-k=space] img{max-width:92px}.arm[data-k=space] img{max-width:136px}
-@media(max-width:600px){.arm[data-k=space] img{max-width:100px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div><b><a href="#home">에고소드 아카데미</a></b><nav aria-label="페이지"><a href="#home">홈</a><a href="#swords">에고 소드</a><a href="#arms">무기</a></nav></div></header>
+<header class="top"><div class="w"><b><a href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16Z"/><path fill="#070a14" d="M20 13 21.8 18.2 27 20 21.8 21.8 20 27 18.2 21.8 13 20 18.2 18.2Z"/></svg>에고소드 아카데미</a></b><nav aria-label="페이지"><a href="#home">홈</a><a href="#swords">에고 소드</a><a href="#arms">무기고</a></nav></div></header>
 <main>
 <section class="page" id="p-home">
-  <div class="hero"><div class="w">
-    <div><h1 id="logo" aria-label="에고소드 아카데미에 입학했다"></h1>
-      <p>모든 학생이 저마다의 에고 소드를 지닌 아카데미. 쟁탈제가 열리고, 마족이 다가온다. 당신의 손에 들어올 검은 누구일까.</p>
-      <div class="row"><a class="btn" href="#swords">에고 소드 보기</a><a class="btn g" href="#arms">무기 보기</a></div></div>
-    <div class="cover" id="cover" role="img" aria-label="쉐이드, 리리엘, 제피, 그라비, 리치가 차례로 나오는 표지"></div>
-  </div></div>
-  <div class="rack"><div class="w"><h2>스무 자루의 에고 소드</h2><p>무기를 누르면 그 안에 깃든 에고를 만날 수 있어요.</p></div><div class="rail" id="rail" tabindex="0" aria-label="무기 진열대"></div></div>
-  <div class="w start"><h2>처음 손에 쥐는 검</h2><p>이야기는 이 세 자루 중 하나와 함께 시작돼요.</p><div class="three" id="three"></div></div>
+  <div class="sc hero"><div class="bg"></div><div class="w">
+    <div><h1 id="logo" aria-label="에고소드 아카데미에 입학했다"></h1><p>모든 학생이 저마다의 에고 소드를 지닌 아카데미.<br>오늘, 당신이 이 문을 지난다.</p>
+      <div class="row"><a class="btn" href="#swords">에고 소드 보기</a><a class="btn g" href="#arms">무기고 들어가기</a></div></div>
+    <div class="cover" id="cover" role="img" aria-label="쉐이드, 리리엘, 제피, 그라비, 리치가 차례로 나오는 표지"></div></div></div>
+  <div class="sc hall first"><div class="bg"></div><div class="w"><div><h2 class="big">처음<br>손에 쥐는 검</h2><p class="lead">빛, 어둠, 그리고 아직 아무 속성도 없는 검. 이야기는 이 셋 중 하나와 함께 시작된다.</p></div><div class="rod" data-g="s"></div></div></div>
+  <div class="sc arena"><div class="bg"></div><div class="w"><h2 class="big">쟁탈제</h2><p class="lead">에고 소드를 두고 겨루는 아카데미의 대회.<br>이곳에서 열네 자루의 에고 소드와 마주친다.</p><div class="crs" id="crs"></div></div></div>
+  <div class="sc demon"><div class="bg"></div><div class="w"><div class="rod" data-g="m"></div><div><h2 class="big">마족의 에고 소드</h2><p class="lead">마족에게도 에고 소드가 있다. 염화, 망각, 연옥의 이름을 가진 세 자루.</p></div></div></div>
 </section>
-<section class="page" id="p-swords"><div class="w"><div class="ph"><h2>에고 소드 도감</h2><p>카드를 누르면 감정별 그림 열두 장을 볼 수 있어요.</p>
+<section class="page sc hall inner" id="p-swords"><div class="bg"></div><div class="w"><div class="ph"><h2 class="big">에고 소드 명부</h2><p>대강당에 걸린 스무 개의 깃발. 누르면 감정별 그림을 볼 수 있어요.</p>
   <div class="tools"><div class="row" id="chips"></div><input id="q" type="search" placeholder="이름이나 속성으로 찾기" aria-label="이름이나 속성으로 찾기"></div></div><div id="groups"></div></div></section>
-<section class="page" id="p-arms"><div class="w"><div class="ph"><h2>무기</h2><p>에고가 깃든 스무 가지 무기예요. 누르면 깃든 에고를 볼 수 있어요.</p></div><div class="arms" id="armGrid"></div></div></section>
+<section class="page sc hall inner" id="p-arms"><div class="bg"></div><div class="w"><div class="ph"><h2 class="big">무기고</h2><p>에고가 깃든 스무 가지 무기. 누르면 그 주인공을 만날 수 있어요.</p></div><div class="arms" id="armGrid"></div></div></section>
 </main>
 <footer>에고소드 아카데미에 입학했다</footer>
 
@@ -155,8 +167,7 @@ const D=[
 ['lethe','레테','m','망각','#c4c8d8','장검','자꾸 세부를 잊는다'],
 ['lich','리치','m','연옥','#4fe6d8','랜턴','말투가 아이 같고 에고를 매우 아낀다']];
 const EM=[['base','기본'],['smile','미소'],['surprise','놀람'],['sad','슬픔'],['angry','화남'],['shy','부끄'],['question','의문'],['fear','두려움'],['disgust','경멸'],['kiss','키스'],['injury','상처'],['love','애정']];
-const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp`+(e==='base'?'?2':''),root=document.documentElement.style;
-const col=c=>root.setProperty('--ac',c);
+const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp?3`;
 
 /* 표지: 1초마다 바로 넘어감 */
 const CV=['shade','lil','zephy','gravi','lich'].map(k=>D.find(d=>d[0]===k));let cv=0;
@@ -169,26 +180,27 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(do
 
 let page='home';const PG=['home','swords','arms'];
 function route(){page=location.hash.slice(1);if(!PG.includes(page))page='home';PG.forEach(p=>$('p-'+p).classList.toggle('on',p===page));
- document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+page;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});col('#ee4058');scrollTo(0,0)}
+ document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+page;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
 addEventListener('hashchange',route);
 
-const wp=(d,a)=>`<span class="wp"><img class="gl" src="${src(d,'weapon')}" alt=""><img style="position:relative" src="${src(d,'weapon')}" alt="${a}"></span>`;
-$('rail').innerHTML=D.map((d,i)=>`<button class="sw" data-k="${d[0]}" style="--c:${d[4]}"><i>${wp(d,'')}</i><span><b>${d[1]}</b><small>${d[3]}</small></span></button>`).join('');
-$('three').innerHTML=D.slice(0,3).map(d=>`<button data-k="${d[0]}" style="--c:${d[4]}"><img src="${src(d,'base')}" alt="${d[1]}" width="1216" height="832"><div><h3>${d[1]}<span>${d[3]}</span></h3><p>${d[6]}.</p></div></button>`).join('');
-$('armGrid').innerHTML=D.map(d=>`<button class="arm" data-k="${d[0]}" style="--c:${d[4]}"><i>${wp(d,d[1]+'의 '+d[5])}</i><h3>${d[1]}</h3><p><b>${d[3]}</b> · ${d[5]}</p></button>`).join('');
+const wp=(d,a)=>`<span class="wp"><img class="gl" src="${src(d,'weapon')}" alt="" loading="lazy"><img style="position:relative" src="${src(d,'weapon')}" alt="${a}" loading="lazy"></span>`;
+const flag=d=>`<button class="pn" data-k="${d[0]}" style="--c:${d[4]}"><span class="fl"><i><img src="${src(d,'tall')}" alt="" width="520" height="832" loading="lazy"></i><span class="in"></span><span class="nm"><img class="cr" src="${src(d,'crest')}" alt="" loading="lazy"><b>${d[1]}</b><small>${d[3]}</small></span></span></button>`;
+document.querySelectorAll('[data-g]').forEach(e=>e.innerHTML=D.filter(d=>d[2]===e.dataset.g).map(flag).join(''));
+$('crs').innerHTML=D.filter(d=>d[2]==='a').map(d=>`<button data-k="${d[0]}" style="--c:${d[4]}"><img src="${src(d,'crest')}" alt="" width="140" height="140" loading="lazy"><b>${d[1]}</b><small>${d[3]}</small></button>`).join('');
+$('armGrid').innerHTML=D.map(d=>`<button class="arm" data-k="${d[0]}" style="--c:${d[4]}"><span class="nic">${wp(d,d[1]+'의 '+d[5])}</span><h3>${d[1]}</h3><p><b>${d[3]}</b> · ${d[5]}</p></button>`).join('');
 
 let f='all',list=D,cur=0;
 $('chips').innerHTML=[['all','전체'],['s','시작'],['a','아카데미'],['m','마족']].map(([k,t])=>`<button class="chip" data-f="${k}">${t}</button>`).join('');
 function grid(){const q=$('q').value.trim(),L=D.filter(d=>(f==='all'||d[2]===f)&&(!q||d[1].includes(q)||d[3].includes(q)||d[5].includes(q)));
  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
- $('groups').innerHTML=Object.keys(G).map(g=>{const m=L.filter(d=>d[2]===g);return m.length?`<div class="grp"><h3>${G[g]}<span>${m.length}자루</span></h3><div class="grid">${m.map(d=>`<button class="pc" data-k="${d[0]}" style="--c:${d[4]}"><div class="im"><img src="${src(d,'base')}" alt="" width="1216" height="832" loading="lazy"></div><span><h4>${d[1]}</h4><em>${d[3]}</em><small>${d[5]}</small></span></button>`).join('')}</div></div>`:''}).join('')||'<p class="none">찾는 에고 소드가 없어요. 다른 이름이나 속성으로 찾아보세요.</p>';return L}
+ $('groups').innerHTML=Object.keys(G).map(g=>{const m=L.filter(d=>d[2]===g);return m.length?`<div class="grp"><h3>${G[g]}</h3><div class="rod">${m.map(flag).join('')}</div></div>`:''}).join('')||'<p class="none">찾는 에고 소드가 없어요. 다른 이름이나 속성으로 찾아보세요.</p>';return L}
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;grid()}};$('q').oninput=grid;
 
 const dlg=$('dlg'),lb=$('lb');let em='base';
 function show(e){em=e;const d=list[cur];$('dImg').src=src(d,e);$('dImg').alt=d[1]+' '+EM.find(x=>x[0]===e)[1];$('emo').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e))}
-function open(i){cur=(i+list.length)%list.length;const d=list[cur];dlg.style.setProperty('--ac',d[4]);$('dName').innerHTML=`${d[1]}<span>${d[3]}</span>`;
+function open(i){cur=(i+list.length)%list.length;const d=list[cur];dlg.style.setProperty('--ac',d[4]);$('dName').innerHTML=`<img src="${src(d,'crest')}" alt="">${d[1]}<span>${d[3]}</span>`;
  $('dl').innerHTML=[['구분',G[d[2]]],['무기',d[5]],['성격',d[6]],['능력',d[7]]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');$('dArm').src=src(d,'weapon');$('dArm').alt=d[5];
- $('emo').innerHTML=EM.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${d[0]}_strip.webp?2);background-position:${k/11*100}% 0"></i>${x[1]}</button>`).join('');
+ $('emo').innerHTML=EM.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${d[0]}_strip.webp?3);background-position:${k/11*100}% 0"></i>${x[1]}</button>`).join('');
  const n=list.length;$('prev').textContent='← '+list[(cur-1+n)%n][1];$('next').textContent=list[(cur+1)%n][1]+' →';show('base');if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){list=k.closest('#groups')?grid():D;open(list.findIndex(d=>d[0]===k.dataset.k));return}
  const c=e.target.closest('[data-close]');if(c||e.target===dlg||e.target===lb||e.target===$('lbImg'))(c?c.closest('dialog'):e.target.closest('dialog')).close()});
@@ -196,7 +208,6 @@ $('emo').onclick=e=>{const b=e.target.closest('[data-e]');if(b)show(b.dataset.e)
 $('prev').onclick=()=>open(cur-1);$('next').onclick=()=>open(cur+1);
 $('dBig').onclick=()=>{$('lbImg').src=$('dImg').src;$('lbImg').alt=$('dImg').alt;lb.showModal()};
 dlg.onkeydown=e=>{const s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(s){const i=EM.findIndex(x=>x[0]===em);show(EM[(i+s+12)%12][0])}};
-dlg.onclose=()=>col('#ee4058');
 grid();route();
 }
 </script>
