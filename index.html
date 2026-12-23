@@ -164,6 +164,21 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
  .mo,.mo:nth-child(even){width:auto;margin:0 0 0 56px;text-align:left;padding-bottom:34px}.mo+.mo{margin-top:0}.mo::after,.mo:nth-child(even)::after{left:-28px;right:auto;width:22px;transform:scaleX(-1)}.mo.hot{padding:20px 20px 22px;margin-block:4px 40px!important}
  .stp{grid-template-columns:1fr}.stp li{border-left:0!important;padding:18px 16px}.stp li+li{border-top:1px solid #ffb64838}.war{--pl:radial-gradient(50% 42% at 50% 42%,#2a1c0a,transparent);padding:100px 0}
  .emo{grid-template-columns:repeat(4,minmax(0,1fr))}.inf{grid-template-columns:1fr;padding:10px 8px 22px}.inf>img{display:none}.nx{padding:0 6px 10px}}
+/* 휴대폰 */
+@media(max-width:640px){
+ .ph p,.ld,.oath,.hero p{text-wrap:balance}
+ .top .w{height:54px;padding:0 2px}nav{width:100%;justify-content:space-around}nav a{padding:12px 4px;letter-spacing:-.02em}nav a.on::after{bottom:-9px}
+ .hero .w{min-height:0}.hero p{font-size:16.5px;margin:18px 0 24px}
+ .ph h2{font-size:32px}.ph{padding-top:38px;padding-bottom:28px}.tools{gap:8px;margin-top:20px}.chip{padding:0 15px;min-height:44px}
+ .band{padding:14px 0 54px}.band h3{font-size:25px}.band .blade{margin-bottom:26px}.band.m{padding:90px 0 80px}
+ #groups .w{padding-inline:12px}.prs{gap:26px 12px;padding-inline:0}#groups{overflow-x:clip}.prs .pr{width:calc((100% - 12px)/2);aspect-ratio:1/1.42;--dy:18px;--cs:26px;--co:-9px}
+ .nm{bottom:12px}.nm b{font-size:16px;letter-spacing:-.03em}.nm small{display:block;font-size:12px;line-height:1.35;letter-spacing:-.03em}.l .nm{left:5px;right:22%}.r .nm{left:10px;right:4px}
+ .cmp{padding-inline:12px;gap:22px}.cs{overflow:hidden}.ci{width:122%;margin-left:-4.5%}.cm,.cp{--cs:34px;--co:-9px;padding:7px}
+ .pin{transform:translate(-50%,-10px);padding:2px 5px 7px;gap:1px}.pin i{width:13px;height:13px}.pin::before{top:-2px;width:21px;height:21px}.pin b{font-size:12px;padding:5px 6px;letter-spacing:-.04em}
+ .mbs{padding-inline:14px;gap:28px}.mb{--cs:36px;--co:-10px;padding:8px}.mt{padding:14px 8px 10px}.mt b{font-size:22px}
+ .emo{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:10px 4px}.emo button{font-size:13px}
+ .year{padding-bottom:90px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -178,7 +193,7 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
   <div class="tools"><div class="row" id="chips"></div><input id="q" type="search" placeholder="이름이나 속성으로 찾기" aria-label="이름이나 속성으로 찾기"></div></div><div id="groups"></div></section>
 <section class="page" id="p-arms"><div class="sc gate"><div class="bg"></div><div class="w ph"><h2>무기고</h2><span class="blade"></span><p>횃불이 꺼지지 않는 아카데미의 지하. 에고 소드들은 이곳에서 주인을 기다린다.</p><div class="tools" id="sizes"></div></div></div><div id="rooms"></div></section>
 <section class="page sc" id="p-campus"><div class="bg"></div><div class="w ph"><h2>캠퍼스</h2><span class="blade"></span><p>지도의 이름표를 누르면 그곳의 모습을 볼 수 있어요.</p></div>
-  <div class="w cmp"><div class="cm fr"><div class="cs" id="cs" tabindex="0" role="group" aria-label="캠퍼스 지도"><div class="ci"><img src="img/campus/map.webp" width="1216" height="832" alt="위에서 내려다본 아카데미"><div id="pins"></div></div></div></div>
+  <div class="w cmp"><div class="cm fr"><div class="cs" id="cs" role="group" aria-label="캠퍼스 지도"><div class="ci"><img src="img/campus/map.webp" width="1216" height="832" alt="위에서 내려다본 아카데미"><div id="pins"></div></div></div></div>
   <div class="cp fr"><button id="cBig" aria-label="그림 크게 보기"><img id="cImg" width="1216" height="832" alt=""></button><div class="ct" aria-live="polite"><h3 id="cN"></h3><p id="cD"></p></div></div></div></section>
 <section class="page sc" id="p-wild"><div class="wh sc"><div class="bg"></div><div class="w ph"><h2>마경</h2><span class="blade"></span><p>검은 해가 뜨는 땅. 마왕의 간부들은 이곳의 마물을 거느리고 온다.</p></div></div><div class="w mbs" id="mbs"></div></section>
 <section class="page sc" id="p-year"><div class="bg"></div><div class="w ph"><h2>교육과정</h2><span class="blade"></span><p>3월의 측정부터 이듬해 2월의 졸업까지, 1년 과정. 아카데미의 한 해는 한 자루 검을 닮았다.</p></div>
@@ -244,11 +259,11 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(do
 let page='home';const PG=['home','swords','arms','campus','wild','year'];
 function route(){page=location.hash.slice(1);if(!PG.includes(page))page='home';PG.forEach(p=>$('p-'+p).classList.toggle('on',p===page));
  document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+page;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- ROOT.setProperty('--cv',page==='home'?CV[cv][4]:page==='wild'?'#ff4a62':page==='year'||page==='arms'?'#ffb648':'#c9d3e8');scrollTo(0,0);if(page==='campus'){const s=$('cs');s.scrollLeft=(s.scrollWidth-s.clientWidth)/2}}
+ ROOT.setProperty('--cv',page==='home'?CV[cv][4]:page==='wild'?'#ff4a62':page==='year'||page==='arms'?'#ffb648':'#c9d3e8');scrollTo(0,0);}
 addEventListener('hashchange',route);
 
 const half=(p,s,o,k)=>`<button class="hf ${o?'r':'l'}" data-k="${k}"${o?' data-o':''}><span class="pn"><span class="im"><img src="${src(p,'tall')}" alt="" width="520" height="832" loading="lazy"></span></span><span class="nm"><b>${p[1]}</b><small>${s}</small></span></button>`;
-const pair=d=>{const o=O[d[0]];return `<div class="pr" style="--c:${d[4]}">${half(d,d[3],0,d[0])}${o?half(o,o[2],1,d[0]):`<button class="hf r arm1" data-k="${d[0]}"><span class="pn"><span class="im"><img src="${src(d,'weapon')}" alt="" loading="lazy"></span></span><span class="nm"><b>${d[5]}</b><small>에고 소드의 모습</small></span></button>`}${crn()}</div>`};
+const pair=d=>{const o=O[d[0]];return `<div class="pr" style="--c:${d[4]}">${half(d,d[3],0,d[0])}${o?half(o,o[2],1,d[0]):`<button class="hf r arm1" data-k="${d[0]}"><span class="pn"><span class="im"><img src="${src(d,'weapon')}" alt="" loading="lazy"></span></span><span class="nm"><b>${d[5]}</b><small>검의 모습</small></span></button>`}${crn()}</div>`};
 
 /* 무기고: 종류별로 방을 나눈다 */
 const plate=d=>`<span class="pl"><b>${d[1]}</b><small>${d[5]}</small></span>`;
@@ -274,7 +289,7 @@ const CP=[['hall','대강당',640,300,'입학식과 측정이 열리는 곳. 제
 ['infirm','보건실',345,158,'결투에서 다친 학생이 가장 먼저 들르는 곳. 볕 드는 침대는 미아렐이 자주 차지한다.']];
 $('pins').innerHTML=CP.map(c=>`<button class="pin" data-c="${c[0]}" style="left:${c[2]/12.16}%;top:${c[3]/8.32}%"><i></i><b>${c[1]}</b></button>`).join('');
 function spot(k){const c=CP.find(c=>c[0]===k);$('cImg').src=`img/campus/${k}.webp`;$('cImg').alt=c[1];$('cN').textContent=c[1];$('cD').textContent=c[4];$('pins').querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k))}
-$('pins').onclick=e=>{const b=e.target.closest('.pin');if(b)spot(b.dataset.c)};spot('hall');
+$('pins').onclick=e=>{const b=e.target.closest('.pin');if(b){spot(b.dataset.c);if(innerWidth<=640)$('cBig').scrollIntoView({block:'nearest',behavior:'smooth'})}};spot('hall');
 $('cBig').onclick=()=>{$('lbImg').src=$('cImg').src;$('lbImg').alt=$('cImg').alt;$('lb').showModal()};
 document.querySelectorAll('.cmp>.fr').forEach(e=>e.insertAdjacentHTML('beforeend',crn()));
 
