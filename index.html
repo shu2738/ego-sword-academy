@@ -7,10 +7,10 @@
 <meta name="description" content="모든 학생이 에고 소드를 지닌 아카데미의 명부">
 <meta property="og:title" content="에고소드 아카데미에 입학했다">
 <meta property="og:description" content="에고 소드와 그 주인들, 그리고 모두의 감정을 모은 도감">
-<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp?3">
+<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp?4">
 <link rel="icon" href="img/shade_weapon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
 /* 첫 화면의 말투를 사이트 전체로: 검은 틀, 검날처럼 끝이 가늘어지는 선, 네 갈래 별. 색은 언제나 지금 앞에 있는 검의 색(--cv, --c). */
 :root{--cv:#ee4058;--ink:#070a14;--blk:#0a0a0e;--line:#c9d3e82b;--silver:#c9d3e8;--tx:#f3f4f9;--mu:#b4bdd2;
@@ -84,8 +84,9 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .it{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:none;text-align:center}
 .it img{display:block;flex:none;max-width:none;width:calc(var(--w)*var(--k));height:calc(var(--l)*var(--k));filter:drop-shadow(5px 9px 5px #000c);transition:filter .18s,transform .18s}
 .it:hover img,.it:focus-visible img{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 20px var(--c)) drop-shadow(5px 9px 5px #000c);transform:translateY(-5px)}
-.pl{position:relative;display:block;min-width:104px;padding:7px 12px 8px;background:linear-gradient(#e7c78a,#a57c3e 45%,#7d5a29);color:#1d1206;box-shadow:inset 0 0 0 1px #f8e3b4,inset 0 0 0 3px #7d5a29,0 4px 8px #000a;white-space:nowrap}
-.pl b{display:block;font:800 17px/1.25 var(--serif)}.pl small{display:block;font-size:14px;line-height:1.3}
+.pl{position:relative;display:block;min-width:124px;padding:10px 16px 11px;background:linear-gradient(90deg,#0a0a0e00,#0a0a0ef0 20% 80%,#0a0a0e00);white-space:nowrap}
+.pl::before,.pl::after{content:"";position:absolute;left:0;right:0;height:2px;background:color-mix(in srgb,var(--c) 60%,#fff);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}.pl::before{top:0}.pl::after{bottom:0}
+.pl b{display:block;font:700 19px/1.4 'Noto Serif KR',serif;letter-spacing:.04em;color:#fff}.pl small{display:block;font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--c) 62%,#fff)}
 /* 1 검의 벽: 속성 깃발 위에 건다 */
 .r1{--im:url(img/bg_arm_wall.webp);--py:58%}.hang{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 26px}
 .hang .it{width:128px}.hang .cl{position:relative;display:flex;justify-content:center;width:100%;height:calc(142*var(--k));padding-top:26px;filter:drop-shadow(0 8px 9px #000b)}
@@ -145,7 +146,7 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
 @media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:26px;padding-top:26px;padding-bottom:50px}.cover{justify-self:center;width:min(330px,86%)}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:640px){.w{padding-inline:18px}.top b{display:none}.top .w{padding:0 4px}nav{margin:auto;gap:0}nav a{padding:10px 9px}.hero p{font-size:18px}.hero .btn{flex:1;padding:0 12px;white-space:nowrap}
  .ph{padding-top:46px;padding-bottom:36px}.ph p{font-size:16px}.tools input{width:100%}.prs{gap:48px;padding-inline:8px}.prs .pr{width:100%}
- #p-arms{--k:1.75px}.gate{min-height:420px}.room{padding:50px 0 70px}.room h3{font-size:27px}.hang{gap:34px 12px}.hang .it{width:calc((100% - 24px)/3)}.hang .cl{padding-top:20px}.pl{min-width:0;padding:6px 8px 7px}.pl b{font-size:16px}
+ #p-arms{--k:1.75px}.gate{min-height:420px}.room{padding:50px 0 70px}.room h3{font-size:27px}.hang{gap:34px 12px}.hang .it{width:calc((100% - 24px)/3)}.hang .cl{padding-top:20px}.pl{min-width:0;padding:7px 4px 8px}.pl b{font-size:17px;letter-spacing:0}
  .stand{gap:40px 26px}.stand .it,.bs{min-width:138px}.bs{max-width:160px}.box{padding:12px}.box>div{padding:44px 10px 26px}.box .it{width:42%}.seal{padding-top:60px;gap:40px 84px}.seal .it::before{width:124px;height:32px;margin-left:-62px}
  .year{--bl:26px;padding-top:120px}.sw{left:13px}.sw .gr{height:50px;width:12px;margin-left:-6px}.sw .pm{width:34px;height:34px;margin-left:-17px}.sw .gd{top:64px;width:110px;height:34px;margin-left:-55px}.sw .bd{top:84px}
  .mo,.mo:nth-child(even){width:auto;margin:0 0 0 56px;text-align:left;padding-bottom:34px}.mo+.mo{margin-top:0}.mo::after,.mo:nth-child(even)::after{left:-28px;right:auto;width:22px;transform:scaleX(-1)}.mo.hot{padding:20px 20px 22px;margin-block:4px 40px!important}
@@ -208,9 +209,9 @@ zephy:['fiona','피오나','학생','냉정한 전략가'],aqua:['kallios','칼�
 astra:['alexia','알렉시아','학생회장','자신만만하다'],gravi:['gert','게르트','학생','호탕한 싸움꾼'],silva:['adeline','아델린','학생','도도한 아가씨'],bloodia:['brunhilde','브룬힐데','학생','말없는 승부사'],
 chrono:['valerius','발레리우스','학장'],space:['estelle','에스텔','교수','에고 소드 이야기만 나오면 신이 난다'],perse:['irene','이레네','교수','아주 강하고 늘 지루해한다'],twin:['gemina','제미나','마족','장난기가 많다']};
 // 실제 무기 길이(cm)와 그림의 가로/세로 비율
-const L={lil:[110,188/790],shade:[115,277/800],erin:[100,160/800],glacia:[110,245/800],igni:[160,274/800],gaien:[60,186/800],volt:[220,146/800],zephy:[170,282/800],aqua:[112,229/800],venom:[35,310/800],morphe:[32,325/800],astra:[118,249/800],gravi:[150,370/640],silva:[165,242/800],bloodia:[190,360/560],chrono:[148,149/800],space:[32,372/640],perse:[120,232/800],magma:[170,341/720],lethe:[108,269/800],lich:[45,343/720],twin:[48,473/782]};
+const L={lil:[110,188/790],shade:[115,277/800],erin:[100,160/800],glacia:[110,245/800],igni:[160,274/800],gaien:[60,186/800],volt:[220,146/800],zephy:[170,282/800],aqua:[112,229/800],venom:[35,310/800],morphe:[32,325/800],astra:[118,249/800],gravi:[150,370/640],silva:[165,242/800],bloodia:[190,360/560],chrono:[148,149/800],space:[32,372/640],perse:[120,232/800],magma:[170,341/720],lethe:[108,269/800],lich:[45,343/720],twin:[48,465/775]};
 const EM=[['base','기본'],['smile','미소'],['surprise','놀람'],['sad','슬픔'],['angry','화남'],['shy','부끄'],['question','의문'],['fear','두려움'],['disgust','경멸'],['kiss','키스'],['injury','상처'],['love','애정']],EO=[...EM,['battle','전투']];
-const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp?3`;
+const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp?4`;
 
 
 const crn=c=>[1,2,3,4].map(i=>`<svg class="cr4 c${i}" viewBox="0 0 84 84" aria-hidden="true"><path fill="currentColor" d="M19 0 22.6 15.4 38 19 22.6 22.6 19 38 15.4 22.6 0 19 15.4 15.4ZM34 17.4 84 19 34 20.6ZM17.4 34 19 84 20.6 34Z"/><path fill="#0a0a0e" d="M19 12 20.8 17.2 26 19 20.8 20.8 19 26 17.2 20.8 12 19 17.2 17.2Z"/></svg>`).join('');
@@ -255,7 +256,7 @@ function side(v){const d=list[cur],o=O[d[0]];own=!!(v&&o);const s=who(),E=ems(),
  $('who').innerHTML=o?[[0,'에고 소드',d[1]],[1,'주인',o[1]]].map(([i,t,m])=>`<button data-w="${i}" aria-pressed="${own===!!i}"><small>${t}</small><b>${m}</b></button>`).join(''):'';
  $('dName').innerHTML=own?`${o[1]}<span>${o[2]}</span>`:`<img src="${src(d,'crest')}" alt="">${d[1]}<span>${d[3]}</span>`;
  $('dl').innerHTML=(own?[['에고 소드',`${d[1]} (${d[3]}, ${d[5]})`],['성격',o[3]]]:[['구분',G[d[2]]],['무기',`${d[5]}, ${L[d[0]][0]}cm`],['주인',o&&o[1]],['성격',d[6]],['능력',d[7]]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
- $('emo').style.setProperty('--n',n);$('emo').innerHTML=E.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${s[0]}_strip.webp?3);background-position:${k/(n-1)*100}% 0"></i>${x[1]}</button>`).join('');show(E.some(x=>x[0]===em)?em:'base')}
+ $('emo').style.setProperty('--n',n);$('emo').innerHTML=E.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${s[0]}_strip.webp?4);background-position:${k/(n-1)*100}% 0"></i>${x[1]}</button>`).join('');show(E.some(x=>x[0]===em)?em:'base')}
 function open(i,v){cur=(i+list.length)%list.length;const d=list[cur];dlg.style.setProperty('--ac',d[4]);$('dArm').src=src(d,'weapon');$('dArm').alt=d[5];em='base';side(v);
  const n=list.length;$('prev').textContent='← '+list[(cur-1+n)%n][1];$('next').textContent=list[(cur+1)%n][1]+' →';if(!dlg.open){keep=scrollY;history.pushState({dlg:1},'');dlg.showModal()};dlg.scrollTop=0}
 $('who').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const v=b.dataset.w;side(+v);$('who').querySelector(`[data-w="${v}"]`).focus()}};
