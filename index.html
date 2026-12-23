@@ -52,18 +52,26 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .chip{min-height:46px;padding:0 18px;background:#0a0a0ecc;box-shadow:inset 0 0 0 1px #c9d3e84d;color:var(--mu)}.chip:hover{color:#fff}.chip[aria-pressed=true]{background:var(--silver);color:#0a0a12;font-weight:700}
 .tools input{width:260px;min-height:46px;padding:0 16px;border:1px solid #c9d3e84d;border-radius:0;background:#0a0a0ecc;color:var(--tx);font:inherit}.tools input::placeholder{color:var(--mu)}
 
-/* 에고 소드와 주인: 한 틀 안에 둘, 그 사이에 검 */
+/* 에고 소드와 주인 */
 .hall{--im:url(img/bg_hall.webp);--py:12%;--sh:linear-gradient(#070a14b3,#070a1466 45%)}#p-swords>.bg{height:900px;bottom:auto}
 .band{padding:34px 0 84px}.band.m{--im:url(img/bg_demon.webp);--py:50%;--sh:#1a060a73;padding:150px 0 160px;margin-top:-40px}.band.m>.bg{-webkit-mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent)}#p-swords>.bg{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
 .band h3{font-size:30px;text-align:center}.band .blade{width:min(360px,80%);margin:8px auto 40px}
-.prs{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 34px}.prs .pr{width:calc((100% - 68px)/3)}
-.pr{--fc:var(--c);--cs:46px;--co:-11px;display:grid;grid-template-columns:1fr 1fr;padding:11px;transition:box-shadow .2s}
-.pr:hover{box-shadow:inset 0 0 0 5px var(--blk),inset 0 0 0 6px color-mix(in srgb,var(--c) 34%,transparent),0 0 44px color-mix(in srgb,var(--c) 40%,transparent)}
-.hf{position:relative;display:block;overflow:hidden;aspect-ratio:5/8.6;text-align:center}.hf>img{width:100%;height:100%;object-fit:cover;object-position:50% 0}.hf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0e00 56%,color-mix(in srgb,var(--c) 16%,#0a0a0ee0) 82%,var(--blk))}
-.hf:hover>img{filter:brightness(1.1)}.hf:focus-visible{outline-offset:-4px;z-index:2}
-.hf.l{clip-path:polygon(0 0,100% 0,calc(100% - 1px) 100%,0 100%)}.hf.r::before{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:1px;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 70%,#fff),transparent)}
-.nm{position:absolute;z-index:2;left:4px;right:4px;bottom:14px}.nm b{display:block;font:800 22px/1.3 var(--serif)}.nm small{font-size:14px;color:color-mix(in srgb,var(--c) 62%,#fff)}
-.hf.arm1{display:flex;align-items:center;justify-content:center;background:radial-gradient(75% 48% at 50% 42%,color-mix(in srgb,var(--c) 34%,var(--blk)),var(--blk))}.hf.arm1::after{display:none}.hf.arm1>img{width:68%;height:62%;margin-bottom:30%;object-fit:contain;filter:drop-shadow(0 0 10px var(--c))}
+.prs{display:flex;flex-wrap:wrap;justify-content:center;gap:56px 34px}.prs .pr{width:calc((100% - 68px)/3)}
+/* 한 쌍은 검으로 비스듬히 벤 두 조각: 왼쪽 위가 에고 소드, 오른쪽 아래가 주인. 사이는 정말로 비어 있다 */
+.pr{--fc:var(--c);--cs:40px;--co:-13px;--dy:30px;position:relative;aspect-ratio:1/1.06}
+.pr::before{content:"";position:absolute;z-index:2;inset:-16px 0;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 45%,#fff) 18% 82%,transparent);clip-path:polygon(56.9% 0,50.45% 50%,43.1% 100%,49.55% 50%)}
+.pr::after{content:"";position:absolute;z-index:-1;inset:8% 4%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 34%,transparent),transparent);transform:scale(1.25);opacity:.5;transition:opacity .2s;pointer-events:none}.pr:hover::after{opacity:1}
+.hf{position:absolute;width:55%;text-align:center;background:color-mix(in srgb,var(--c) 62%,#dcdce6)}
+.hf.l{left:0;top:0;bottom:var(--dy);clip-path:polygon(0 0,100% 0,77% 100%,0 100%)}.hf.r{right:0;top:var(--dy);bottom:0;clip-path:polygon(23% 0,100% 0,100% 100%,0 100%)}
+.pn,.im{position:absolute;display:block;overflow:hidden}.pn{inset:0;background:var(--blk)}.im{inset:0;background:var(--blk)}
+.l .pn{clip-path:polygon(2px 2px,calc(100% - 2.6px) 2px,calc(77% - 2px) calc(100% - 2px),2px calc(100% - 2px))}.r .pn{clip-path:polygon(calc(23% + 2px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) calc(100% - 2px),2.6px calc(100% - 2px))}
+.l .im{clip-path:polygon(7px 7px,calc(100% - 9px) 7px,calc(77% - 6px) calc(100% - 7px),7px calc(100% - 7px))}.r .im{clip-path:polygon(calc(23% + 6px) 7px,calc(100% - 7px) 7px,calc(100% - 7px) calc(100% - 7px),9px calc(100% - 7px))}
+.im>img{position:absolute;top:0;width:122%;max-width:none;height:100%;object-fit:cover;object-position:50% 0;transition:transform .3s}.l .im>img{right:0}.r .im>img{left:0}
+.im::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0a0e00 58%,color-mix(in srgb,var(--c) 18%,#0a0a0ee0) 84%,var(--blk))}
+.hf:hover .im>img{transform:scale(1.05)}.hf:focus-visible{outline:0;background:#fff}.hf:focus-visible .pn{background:#fff}
+.nm{position:absolute;z-index:2;bottom:20px}.l .nm{left:7px;right:24%}.r .nm{left:7px;right:7px}.nm b{display:block;font:800 23px/1.3 var(--serif);white-space:nowrap}.nm small{font-size:14px;color:color-mix(in srgb,var(--c) 62%,#fff)}
+.arm1 .im{background:radial-gradient(75% 48% at 58% 42%,color-mix(in srgb,var(--c) 34%,var(--blk)),var(--blk))}.arm1 .im::after{display:none}.arm1 .im>img{left:24%;top:9%;width:68%;height:62%;object-fit:contain;filter:drop-shadow(0 0 10px var(--c))}
+.prs .c2,.prs .c3{display:none}
 .none{color:var(--mu);padding:20px 0 110px;text-align:center}
 
 /* 무기고: 횃불을 따라 방에서 방으로. 무기 크기는 모든 방에서 같은 비율(--k = 1cm) */
@@ -136,7 +144,7 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
 @media(max-width:1100px){.prs .pr{width:calc((100% - 34px)/2)}.day{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.stp{grid-template-columns:1fr 1fr}.stp li:nth-of-type(3){border-left:0}}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:26px;padding-top:26px;padding-bottom:50px}.cover{justify-self:center;width:min(330px,86%)}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:640px){.w{padding-inline:18px}.top b{display:none}.top .w{padding:0 4px}nav{margin:auto;gap:0}nav a{padding:10px 9px}.hero p{font-size:18px}.hero .btn{flex:1;padding:0 12px;white-space:nowrap}
- .ph{padding-top:46px;padding-bottom:36px}.ph p{font-size:16px}.tools input{width:100%}.prs{gap:34px;padding-inline:8px}.prs .pr{width:100%}
+ .ph{padding-top:46px;padding-bottom:36px}.ph p{font-size:16px}.tools input{width:100%}.prs{gap:48px;padding-inline:8px}.prs .pr{width:100%}
  #p-arms{--k:1.75px}.gate{min-height:420px}.room{padding:50px 0 70px}.room h3{font-size:27px}.hang{gap:34px 12px}.hang .it{width:calc((100% - 24px)/3)}.hang .cl{padding-top:20px}.pl{min-width:0;padding:6px 8px 7px}.pl b{font-size:16px}
  .stand{gap:40px 26px}.stand .it,.bs{min-width:138px}.bs{max-width:160px}.box{padding:12px}.box>div{padding:44px 10px 26px}.box .it{width:42%}.seal{padding-top:60px;gap:40px 84px}.seal .it::before{width:124px;height:32px;margin-left:-62px}
  .year{--bl:26px;padding-top:120px}.sw{left:13px}.sw .gr{height:50px;width:12px;margin-left:-6px}.sw .pm{width:34px;height:34px;margin-left:-17px}.sw .gd{top:64px;width:110px;height:34px;margin-left:-55px}.sw .bd{top:84px}
@@ -219,8 +227,8 @@ function route(){page=location.hash.slice(1);if(!PG.includes(page))page='home';P
  ROOT.setProperty('--cv',page==='home'?CV[cv][4]:page==='year'||page==='arms'?'#ffb648':'#c9d3e8');scrollTo(0,0)}
 addEventListener('hashchange',route);
 
-const half=(p,s,o,k)=>`<button class="hf ${o?'r':'l'}" data-k="${k}"${o?' data-o':''}><img src="${src(p,'tall')}" alt="" width="520" height="832" loading="lazy"><span class="nm"><b>${p[1]}</b><small>${s}</small></span></button>`;
-const pair=d=>{const o=O[d[0]];return `<div class="pr fr" style="--c:${d[4]}">${half(d,d[3],0,d[0])}${o?half(o,o[2],1,d[0]):`<button class="hf r arm1" data-k="${d[0]}"><img src="${src(d,'weapon')}" alt="" loading="lazy"><span class="nm"><b>${d[5]}</b><small>에고 소드의 모습</small></span></button>`}${crn()}</div>`};
+const half=(p,s,o,k)=>`<button class="hf ${o?'r':'l'}" data-k="${k}"${o?' data-o':''}><span class="pn"><span class="im"><img src="${src(p,'tall')}" alt="" width="520" height="832" loading="lazy"></span></span><span class="nm"><b>${p[1]}</b><small>${s}</small></span></button>`;
+const pair=d=>{const o=O[d[0]];return `<div class="pr" style="--c:${d[4]}">${half(d,d[3],0,d[0])}${o?half(o,o[2],1,d[0]):`<button class="hf r arm1" data-k="${d[0]}"><span class="pn"><span class="im"><img src="${src(d,'weapon')}" alt="" loading="lazy"></span></span><span class="nm"><b>${d[5]}</b><small>에고 소드의 모습</small></span></button>`}${crn()}</div>`};
 
 /* 무기고: 종류별로 방을 나눈다 */
 const plate=d=>`<span class="pl"><b>${d[1]}</b><small>${d[5]}</small></span>`;
