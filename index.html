@@ -7,7 +7,7 @@
 <meta name="description" content="모든 학생이 에고 소드를 지닌 아카데미의 명부">
 <meta property="og:title" content="에고소드 아카데미에 입학했다">
 <meta property="og:description" content="에고 소드와 그 주인들, 그리고 모두의 감정을 모은 도감">
-<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp?10">
+<meta property="og:image" content="https://shu2738.github.io/ego-sword-academy/img/shade_base.webp?11">
 <link rel="icon" href="img/shade_weapon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
@@ -245,7 +245,7 @@ regina:['demonking','마왕','마경의 지배자','오만하고 누구에게나
 // 실제 무기 길이(cm)와 그림의 가로/세로 비율
 const L={lil:[110,188/790],shade:[115,277/800],erin:[100,160/800],glacia:[110,245/800],igni:[160,274/800],gaien:[60,186/800],volt:[220,146/800],zephy:[170,282/800],aqua:[112,229/800],venom:[35,310/800],morphe:[32,325/800],astra:[118,249/800],gravi:[150,370/640],silva:[165,242/800],bloodia:[190,530/800],chrono:[148,149/800],space:[32,372/640],perse:[120,232/800],magma:[170,341/720],lethe:[108,269/800],lich:[45,343/720],twin:[48,465/775],regina:[185,336/800]};
 const EM=[['base','기본'],['smile','미소'],['surprise','놀람'],['sad','슬픔'],['angry','화남'],['shy','부끄'],['question','의문'],['fear','두려움'],['disgust','경멸'],['kiss','키스'],['injury','상처'],['love','애정']];
-const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp?10`;
+const $=i=>document.getElementById(i),src=(d,e)=>`img/${d[0]}_${e}.webp?11`;
 
 
 const crn=c=>[1,2,3,4].map(i=>`<svg class="cr4 c${i}" viewBox="0 0 84 84" aria-hidden="true"><path fill="currentColor" d="M19 0 22.6 15.4 38 19 22.6 22.6 19 38 15.4 22.6 0 19 15.4 15.4ZM34 17.4 84 19 34 20.6ZM17.4 34 19 84 20.6 34Z"/><path fill="#0a0a0e" d="M19 12 20.8 17.2 26 19 20.8 20.8 19 26 17.2 20.8 12 19 17.2 17.2Z"/></svg>`).join('');
@@ -322,7 +322,7 @@ function side(v){const d=list[cur],o=O[d[0]];own=!!(v&&o);const s=who(),E=ems(),
  $('who').innerHTML=o?[[0,'에고 소드',d[1]],[1,'주인',o[1]]].map(([i,t,m])=>`<button data-w="${i}" aria-pressed="${own===!!i}"><small>${t}</small><b>${m}</b></button>`).join(''):'';
  $('dName').innerHTML=own?`${o[1]}<span>${o[2]}</span>`:`<img src="${src(d,'crest')}" alt="">${d[1]}<span>${d[3]}</span>`;
  $('dl').innerHTML=(own?[['에고 소드',`${d[1]} (${d[3]}, ${d[5]})`],['성격',o[3]],['능력',o[4]]]:[['구분',G[d[2]]],['무기',`${d[5]}, ${L[d[0]][0]}cm`],['주인',o&&o[1]],['성격',d[6]],['능력',d[7]]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
- const fr=own?13:12;$('emo').style.setProperty('--n',n);$('emo').style.setProperty('--fr',fr);$('emo').innerHTML=E.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${s[0]}_strip.webp?10);background-position:${k/(fr-1)*100}% 0"></i>${x[1]}</button>`).join('');show(E.some(x=>x[0]===em)?em:'base')}
+ const fr=own?13:12;$('emo').style.setProperty('--n',n);$('emo').style.setProperty('--fr',fr);$('emo').innerHTML=E.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${s[0]}_strip.webp?11);background-position:${k/(fr-1)*100}% 0"></i>${x[1]}</button>`).join('');show(E.some(x=>x[0]===em)?em:'base')}
 function open(i,v){cur=(i+list.length)%list.length;const d=list[cur];dlg.style.setProperty('--ac',d[4]);$('dArm').src=src(d,'weapon');$('dArm').alt=d[5];em='base';side(v);
  const n=list.length;$('prev').textContent='← '+list[(cur-1+n)%n][1];$('next').textContent=list[(cur+1)%n][1]+' →';if(!dlg.open){keep=scrollY;history.pushState({dlg:1},'');dlg.showModal()};dlg.scrollTop=0}
 $('who').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const v=b.dataset.w;side(+v);$('who').querySelector(`[data-w="${v}"]`).focus()}};
