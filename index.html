@@ -53,8 +53,8 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .tools input{width:260px;min-height:46px;padding:0 16px;border:1px solid #c9d3e84d;border-radius:0;background:#0a0a0ecc;color:var(--tx);font:inherit}.tools input::placeholder{color:var(--mu)}
 
 /* 에고 소드와 주인: 한 틀 안에 둘, 그 사이에 검 */
-.hall{--im:url(img/bg_hall.webp);--py:12%;--sh:linear-gradient(#070a14b3,#070a1466 45%,#070a14)}#p-swords>.bg{height:900px;bottom:auto}
-.band{padding:34px 0 84px}.band.m{--im:url(img/bg_demon.webp);--py:50%;--sh:linear-gradient(#070a14,#1a060a66 26%,#1a060a8c 70%,#070a14);padding:110px 0 120px;margin-top:10px}
+.hall{--im:url(img/bg_hall.webp);--py:12%;--sh:linear-gradient(#070a14b3,#070a1466 45%)}#p-swords>.bg{height:900px;bottom:auto}
+.band{padding:34px 0 84px}.band.m{--im:url(img/bg_demon.webp);--py:50%;--sh:#1a060a73;padding:150px 0 160px;margin-top:-40px}.band.m>.bg{-webkit-mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent)}#p-swords>.bg{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
 .band h3{font-size:30px;text-align:center}.band .blade{width:min(360px,80%);margin:8px auto 40px}
 .prs{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 34px}.prs .pr{width:calc((100% - 68px)/3)}
 .pr{--fc:var(--c);--cs:46px;--co:-11px;display:grid;grid-template-columns:1fr 1fr;padding:11px;transition:box-shadow .2s}
@@ -96,7 +96,7 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .box>div{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:30px 20px;padding:56px 20px 34px;background:linear-gradient(#3a041280,#2a030d59),url(img/bg_arm_velvet.webp) 50%/cover;box-shadow:inset 0 0 0 2px #d9ab62,inset 0 0 0 5px #3a1a10,inset 0 14px 40px 6px #000c}
 .box .it{gap:20px}
 /* 5 봉인의 제단 */
-.r5{--im:url(img/bg_arm_altar.webp);--py:62%;--sh:linear-gradient(#0b0705,#070a1426 18%,#070a1400 60%,#070a14cc 92%,#070a14);--bc:#9fd2ff;padding-bottom:130px;margin-bottom:0}
+.r5{--im:url(img/bg_arm_altar.webp);--py:62%;--sh:linear-gradient(#0b0705,#070a1426 18%,#070a1400 60%,#0b0705cc 92%,#0b0705);--bc:#9fd2ff;padding-bottom:130px}
 .seal{display:flex;flex-wrap:wrap;justify-content:center;gap:50px clamp(60px,24vw,380px);padding-top:120px}.seal .it{gap:26px}.seal .it::before{content:"";position:absolute;left:50%;bottom:64px;width:190px;height:44px;margin-left:-95px;border:2px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:50%;box-shadow:0 0 22px var(--c),inset 0 0 22px var(--c);opacity:.75}.seal .it img{animation:up 4.5s ease-in-out infinite}.seal .it+.it img{animation-delay:-2s}
 @keyframes up{50%{translate:0 -12px}}
 
@@ -121,7 +121,7 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 
 /* 상세 */
 dialog{--fc:var(--ac);padding:12px;color:var(--tx);width:min(1080px,100vw);max-width:none;max-height:100svh;overflow:auto;margin:auto}
-dialog.fr{background:var(--blk)}dialog::backdrop{background:#04050be8}
+dialog.fr{position:fixed;inset:0;height:fit-content;background:var(--blk)}dialog::backdrop{background:#04050be8}
 .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:4;width:44px;height:44px;text-align:center;background:#0a0a0ee0;box-shadow:inset 0 0 0 1px #c9d3e880;font-size:18px}
 #dImg{width:100%;height:auto;max-height:62svh;aspect-ratio:1216/832;object-fit:contain;background:#050508}
 .who{display:grid;grid-template-columns:1fr 1fr}.who button{min-height:58px;padding:7px 14px;color:var(--mu);text-align:center;box-shadow:inset 0 -1px var(--line)}.who small{display:block;font-size:14px;line-height:1.3}.who b{font:800 19px/1.3 var(--serif)}.who button[aria-pressed=true]{color:#fff;background:linear-gradient(transparent,color-mix(in srgb,var(--ac) 26%,transparent));box-shadow:inset 0 -3px color-mix(in srgb,var(--ac) 70%,#fff)}
@@ -155,7 +155,7 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
   <div class="cover fr" id="cover" role="img" aria-label="쉐이드, 리리엘, 제피, 그라비, 리치가 차례로 나오는 표지"></div></div></section>
 <section class="page sc hall" id="p-swords"><div class="bg"></div><div class="w ph"><h2>에고 소드와 주인</h2><span class="blade"></span><p>왼쪽은 검, 오른쪽은 그 검이 고른 주인. 누르면 감정별 그림을 볼 수 있어요.</p>
   <div class="tools"><div class="row" id="chips"></div><input id="q" type="search" placeholder="이름이나 속성으로 찾기" aria-label="이름이나 속성으로 찾기"></div></div><div id="groups"></div></section>
-<section class="page" id="p-arms"><div class="sc gate"><div class="bg"></div><div class="w ph"><h2>무기고</h2><span class="blade"></span><p>횃불이 꺼지지 않는 아카데미의 지하. 에고 소드들은 이곳에서 주인을 기다린다.</p></div></div><div id="rooms"></div></section>
+<section class="page" id="p-arms"><div class="sc gate"><div class="bg"></div><div class="w ph"><h2>무기고</h2><span class="blade"></span><p>횃불이 꺼지지 않는 아카데미의 지하. 에고 소드들은 이곳에서 주인을 기다린다.</p><div class="tools" id="sizes"></div></div></div><div id="rooms"></div></section>
 <section class="page sc" id="p-year"><div class="bg"></div><div class="w ph"><h2>교육과정</h2><span class="blade"></span><p>3월의 계약부터 이듬해 2월의 졸업까지, 1년 과정. 아카데미의 한 해는 한 자루 검을 닮았다.</p></div>
   <div class="w"><div class="year"><div class="sw" aria-hidden="true"><i class="bd"></i><i class="gr"></i><i class="gd"></i><i class="pm"></i></div><ol><li class="mo"><time><b>3</b>월</time><h3>입학식과 계약</h3><p>대강당에서 에고 소드와 처음 마주한다. 이름을 부르고, 검이 대답하면 계약이 맺어진다.</p></li><li class="mo"><time><b>4</b>월</time><h3>에고학 입문</h3><p>에고가 무엇인지, 왜 주인을 고르는지 배운다. 숙제는 매일 밤 검과 대화하기.</p></li><li class="mo"><time><b>5</b>월</time><h3>공명 훈련</h3><p>검과 호흡을 맞춰 속성을 끌어낸다. 첫 모의 대련도 이달에 열린다.</p></li><li class="mo"><time><b>6</b>월</time><h3>1학기 시험</h3><p>필기는 에고학, 실기는 속성 발현. 검이 도와주지 않으면 실기는 통과할 수 없다.</p></li><li class="mo"><time><b>7</b>월</time><h3>마족령 경계 답사</h3><p>교수의 인솔로 경계까지 나간다. 마족의 에고 소드를 멀리서 보게 될지도 모른다.</p></li><li class="mo"><time><b>8</b>월</time><h3>여름 방학</h3><p>학교에 남아도, 떠나도 좋다. 검과 단둘이 보내는 가장 긴 시간.</p></li><li class="mo hot fr"><time><b>9</b>월</time><h3>쟁탈제 예선</h3><p>에고 소드를 걸고 싸울 사람만 이름을 올린다. 조별 대련으로 본선에 오를 학생을 가린다.</p></li><li class="mo hot fr"><time><b>10</b>월</time><h3>쟁탈제 본선</h3><p>투기장에서 일대일로 겨룬다. 전교생과 바깥 손님까지 지켜보는, 한 해의 가장 큰 행사.</p></li><li class="mo"><time><b>11</b>월</time><h3>쟁탈제 뒤의 재계약</h3><p>주인이 바뀐 검은 새 주인과, 지켜 낸 검은 원래 주인과 다시 계약을 맺는다.</p></li><li class="mo"><time><b>12</b>월</time><h3>2학기 시험과 진급 심사</h3><p>한 해 동안 검과 얼마나 가까워졌는지를 본다. 심사관은 학장과 교수, 그리고 자기 검.</p></li><li class="mo"><time><b>1</b>월</time><h3>겨울 합숙</h3><p>희망하는 학생만 남는다. 이레네 교수가 직접 상대해 준다는 소문이 있다.</p></li><li class="mo"><time><b>2</b>월</time><h3>졸업식</h3><p>졸업생은 자기 검의 이름을 대강당에 새기고 떠난다.</p></li></ol></div></div>
   <div class="sc war"><div class="bg"></div><div class="w"><h2>쟁탈제</h2><span class="blade"></span><p class="ld">에고 소드를 걸고 겨루는, 일 년에 단 한 번의 대회.</p><ol class="stp fr"><li><time>9월 첫 주</time><h3>이름을 건다</h3><p>참가하려면 자기 에고 소드를 내걸어야 한다.</p></li><li><time>9월</time><h3>예선</h3><p>조별 대련. 조마다 이긴 학생만 본선에 오른다.</p></li><li><time>10월</time><h3>본선</h3><p>투기장에서 일대일. 이긴 쪽이 상대의 검에 손을 뻗을 자격을 얻는다.</p></li><li><time>마지막 순간</time><h3>검의 선택</h3><p>새 주인을 받아들일지는 검이 정한다. 거부하면 누구도 데려갈 수 없다.</p></li></ol><p class="oath">검은 빼앗을 수 있어도, 마음은 빼앗을 수 없다.</p></div></div>
@@ -225,16 +225,19 @@ const pair=d=>{const o=O[d[0]];return `<div class="pr fr" style="--c:${d[4]}">${
 /* 무기고: 종류별로 방을 나눈다 */
 const plate=d=>`<span class="pl"><b>${d[1]}</b><small>${d[5]}</small></span>`;
 const item=(k,m)=>{const d=D.find(d=>d[0]===k),[l,a]=L[k],i=`<img src="${src(d,'weapon')}" alt="" loading="lazy">`;return `<button class="it" data-k="${k}" style="--c:${d[4]};--l:${l};--w:${(l*a).toFixed(1)}">${m==='hang'?`<span class="cl">${i}</span>${plate(d)}`:m==='stand'?`${i}<span class="bs">${plate(d)}</span>`:i+plate(d)}</button>`};
-$('rooms').innerHTML=[['r1','검의 벽','hang','lil shade erin glacia aqua astra perse lethe'],['r2','큰 무기의 방','stand','igni gravi bloodia magma'],['r3','긴 무기의 방','stand','volt zephy silva chrono'],['r4','단검 진열장','box','venom morphe gaien twin'],['r5','봉인의 제단','seal','space lich']].map(([c,t,m,ks])=>{const s=ks.split(' ').map(k=>item(k,m)).join('');return `<div class="sc room ${c}"><div class="bg"></div>${c==='r5'?'':'<i class="fire"></i>'}<div class="w"><h3>${t}</h3><span class="blade"></span><div class="${m}">${m==='box'?`<div>${s}</div>`:s}</div></div></div>`}).join('');
+$('rooms').innerHTML=[['r4','s','소형 무기','box','venom morphe twin gaien'],['r5','s','','seal','space lich'],['r1','m','중형 무기','hang','lil shade erin glacia aqua astra perse lethe'],['r2','l','대형 무기','stand','igni gravi bloodia magma'],['r3','l','','stand','volt zephy silva chrono']].map(([c,z,t,m,ks])=>{const s=ks.split(' ').map(k=>item(k,m)).join('');return `<div class="sc room ${c}" data-z="${z}"><div class="bg"></div>${c==='r5'?'':'<i class="fire"></i>'}<div class="w">${t?`<h3>${t}</h3><span class="blade"></span>`:''}<div class="${m}">${m==='box'?`<div>${s}</div>`:s}</div></div></div>`}).join('');
+
+const size=z=>{document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===z));document.querySelectorAll('.room').forEach(e=>e.hidden=z!=='all'&&e.dataset.z!==z)};
+$('sizes').innerHTML=[['all','전체'],['s','소형'],['m','중형'],['l','대형']].map(([k,t])=>`<button class="chip" data-s="${k}">${t}</button>`).join('');$('sizes').onclick=e=>{const b=e.target.closest('[data-s]');if(b)size(b.dataset.s)};size('all');
 
 /* 하루 수업 */
 $('day').innerHTML=[['space','오전 · 이론','에고학','에고가 태어나는 법, 주인을 고르는 법, 등을 돌리는 법.'],['perse','오후 · 실기','전투 실기','학생 전원이 한꺼번에 덤벼도 된다. 아직 이긴 학생은 없다.'],['chrono','한 달에 한 번','학장 특강','오래된 검들의 이야기. 졸업한 뒤에야 뜻을 알게 된다고 한다.']].map(([k,t,n,p])=>{const o=O[k],d=D.find(d=>d[0]===k);return `<button class="tc fr" data-k="${k}" data-o style="--c:${d[4]}"><img src="${src(o,'tall')}" alt="" width="520" height="832" loading="lazy"><span><small>${t}</small><h3>${n}</h3><small>${o[1]} ${o[2]}</small><p>${p}</p></span>${crn()}</button>`}).join('');
 
-let f='all',list=D,cur=0;
+let f='all',shown=D,list=D,cur=0;
 $('chips').innerHTML=[['all','전체'],['s','시작'],['a','아카데미'],['m','마족']].map(([k,t])=>`<button class="chip" data-f="${k}">${t}</button>`).join('');
 function grid(){const q=$('q').value.trim(),L=D.filter(d=>(f==='all'||d[2]===f)&&(!q||d[1].includes(q)||d[3].includes(q)||d[5].includes(q)||(O[d[0]]||[]).slice(1,3).some(t=>t.includes(q))));
  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
- $('groups').innerHTML=Object.keys(G).map(g=>{const m=L.filter(d=>d[2]===g);return m.length?`<div class="band sc ${g}">${g==='m'?'<div class="bg"></div>':''}<div class="w"><h3>${G[g]}</h3><span class="blade"></span><div class="prs">${m.map(pair).join('')}</div></div></div>`:''}).join('')||'<p class="none">찾는 이름이 없어요. 다른 이름이나 속성으로 찾아보세요.</p>';return L}
+ $('groups').innerHTML=Object.keys(G).map(g=>{const m=L.filter(d=>d[2]===g);return m.length?`<div class="band sc ${g}">${g==='m'?'<div class="bg"></div>':''}<div class="w"><h3>${G[g]}</h3><span class="blade"></span><div class="prs">${m.map(pair).join('')}</div></div></div>`:''}).join('')||'<p class="none">찾는 이름이 없어요. 다른 이름이나 속성으로 찾아보세요.</p>';shown=L}
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;grid()}};$('q').oninput=grid;
 
 const dlg=$('dlg'),lb=$('lb');let em='base',own=false;
@@ -246,14 +249,18 @@ function side(v){const d=list[cur],o=O[d[0]];own=!!(v&&o);const s=who(),E=ems(),
  $('dl').innerHTML=(own?[['에고 소드',`${d[1]} (${d[3]}, ${d[5]})`],['성격',o[3]]]:[['구분',G[d[2]]],['무기',`${d[5]}, ${L[d[0]][0]}cm`],['주인',o&&o[1]],['성격',d[6]],['능력',d[7]]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
  $('emo').style.setProperty('--n',n);$('emo').innerHTML=E.map((x,k)=>`<button data-e="${x[0]}"><i style="background-image:url(img/${s[0]}_strip.webp?3);background-position:${k/(n-1)*100}% 0"></i>${x[1]}</button>`).join('');show(E.some(x=>x[0]===em)?em:'base')}
 function open(i,v){cur=(i+list.length)%list.length;const d=list[cur];dlg.style.setProperty('--ac',d[4]);$('dArm').src=src(d,'weapon');$('dArm').alt=d[5];em='base';side(v);
- const n=list.length;$('prev').textContent='← '+list[(cur-1+n)%n][1];$('next').textContent=list[(cur+1)%n][1]+' →';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+ const n=list.length;$('prev').textContent='← '+list[(cur-1+n)%n][1];$('next').textContent=list[(cur+1)%n][1]+' →';if(!dlg.open){keep=scrollY;history.pushState({dlg:1},'');dlg.showModal()};dlg.scrollTop=0}
 $('who').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const v=b.dataset.w;side(+v);$('who').querySelector(`[data-w="${v}"]`).focus()}};
-document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){list=k.closest('#groups')?grid():D;open(list.findIndex(d=>d[0]===k.dataset.k),'o' in k.dataset);return}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){list=k.closest('#groups')?shown:D;open(list.findIndex(d=>d[0]===k.dataset.k),'o' in k.dataset);return}
  const c=e.target.closest('[data-close]');if(c||e.target===dlg||e.target===lb||e.target===$('lbImg'))(c?c.closest('dialog'):e.target.closest('dialog')).close()});
 $('emo').onclick=e=>{const b=e.target.closest('[data-e]');if(b)show(b.dataset.e)};
 $('prev').onclick=()=>open(cur-1,own);$('next').onclick=()=>open(cur+1,own);
 $('dBig').onclick=()=>{$('lbImg').src=$('dImg').src;$('lbImg').alt=$('dImg').alt;lb.showModal()};
 dlg.onkeydown=e=>{const s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(s){const E=ems(),i=E.findIndex(x=>x[0]===em);show(E[(i+s+E.length)%E.length][0])}};
+
+history.scrollRestoration='manual';let keep=0;
+dlg.addEventListener('close',()=>{scrollTo(0,keep);if(history.state&&history.state.dlg)history.back()});
+addEventListener('popstate',()=>{if(lb.open){lb.close();history.pushState({dlg:1},'')}else if(dlg.open)dlg.close();scrollTo(0,keep)});
 grid();route();
 }
 </script>
