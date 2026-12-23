@@ -148,11 +148,15 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
 .pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;transform:translate(-50%,-9px);padding:0 4px 4px}.pin i{width:18px;height:18px;background:#fff;clip-path:var(--star);filter:none}.pin i{background:#fff;box-shadow:none}.pin::before{content:"";position:absolute;top:-5px;width:28px;height:28px;background:#0a0a0ecc;clip-path:var(--star)}.pin i,.pin b{position:relative}
 .pin b{font:700 14px/1 var(--sans);white-space:nowrap;padding:8px 11px;background:#0a0a0ee0;color:#eef2fa;box-shadow:inset 0 0 0 1px #c9d3e866}.pin:hover b{background:#26344f;color:#fff}.pin[aria-pressed=true]{z-index:2}.pin[aria-pressed=true] b{background:#dfe9f8;color:#0a0a12}.pin[aria-pressed=true] i{background:#8fd0ff}
 .cp{display:flex;flex-direction:column}#cBig{display:block;cursor:zoom-in}#cBig img{width:100%;height:auto}.ct{padding:24px 16px 20px}.ct h3{font-size:30px;margin-bottom:10px}.ct p{font-size:17px;color:#dfe5f2}
+/* 마경 */
+.wh{--pl:linear-gradient(180deg,#070a1433 0,#070a1466 45%,var(--ink) 100%),url(img/mob/bg.webp) 50% 40%/cover;min-height:min(66vh,620px);display:flex;align-items:flex-end}.wh .ph{padding-top:150px;padding-bottom:64px;text-shadow:0 1px 14px #000}.wh .blade{--bc:#ff8a98}
+.mbs{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 38px;padding-top:26px;padding-bottom:130px}.mb{--fc:#ff6b7d;--cs:56px;--co:-14px;display:block;width:100%;padding:12px;cursor:zoom-in}.mb>img{width:100%;height:auto}.mt{display:block;padding:18px 10px 12px}.mt b{display:block;font:800 25px/1.3 var(--serif)}.mt span{display:block;margin-top:6px;color:#e8e4ec}.mt small{display:block;margin-top:6px;font-size:14px;color:#ff9dab}.mb:hover b{color:#ffb3bd}
+@media(max-width:640px){.mbs{grid-template-columns:1fr;gap:34px;padding-bottom:90px}.mb{--cs:44px;--co:-11px;padding:9px}.wh{min-height:420px}}
 @media(max-width:1100px){.cmp{grid-template-columns:1fr}.cp{flex-direction:row;align-items:center}.cp #cBig{flex:0 0 52%}}
 @media(max-width:640px){.cmp{gap:26px;padding-bottom:90px}.cm,.cp{--cs:44px;--co:-11px;padding:9px}.ci{width:780px}.cp{display:block}.ct{padding:18px 10px 14px}.ct h3{font-size:26px}}
 @media(max-width:1100px){.prs .pr{width:calc((100% - 34px)/2)}.day{grid-template-columns:1fr;max-width:560px;margin-inline:auto}.stp{grid-template-columns:1fr 1fr}.stp li:nth-of-type(3){border-left:0}}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:26px;padding-top:26px;padding-bottom:50px}.cover{justify-self:center;width:min(330px,86%)}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:640px){.w{padding-inline:18px}.top b{display:none}.top .w{padding:0 4px}nav{margin:auto;gap:0}nav a{padding:10px 7px;font-size:14px}.hero p{font-size:18px}.hero .btn{flex:1;padding:0 12px;white-space:nowrap}
+@media(max-width:640px){.w{padding-inline:18px}.top b{display:none}.top .w{padding:0 4px}nav{margin:auto;gap:0}nav a{padding:10px 6px;font-size:14px}.hero p{font-size:18px}.hero .btn{flex:1;padding:0 12px;white-space:nowrap}
  .ph{padding-top:46px;padding-bottom:36px}.ph p{font-size:16px}.tools input{width:100%}.prs{gap:48px;padding-inline:8px}.prs .pr{width:100%}
  #p-arms{--k:1.75px}.gate{min-height:420px}.room{padding:50px 0 70px}.room h3{font-size:27px}.hang{gap:34px 12px}.hang .it{width:calc((100% - 24px)/3)}.hang .cl{padding-top:20px}.pl{min-width:0;padding:7px 4px 8px}.pl b{font-size:17px;letter-spacing:0}
  .stand{gap:40px 26px}.stand .it,.bs{min-width:138px}.bs{max-width:160px}.box{padding:12px}.box>div{padding:44px 10px 26px}.box .it{width:42%}.seal{padding-top:60px;gap:40px 84px}.seal .it::before{width:124px;height:32px;margin-left:-62px}
@@ -164,7 +168,7 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><b><a href="#home"><i></i>에고소드 아카데미</a></b><nav aria-label="페이지"><a href="#home">홈</a><a href="#swords">에고 소드</a><a href="#arms">무기고</a><a href="#campus">캠퍼스</a><a href="#year">교육과정</a></nav></div></header>
+<header class="top"><div class="w"><b><a href="#home"><i></i>에고소드 아카데미</a></b><nav aria-label="페이지"><a href="#home">홈</a><a href="#swords">에고 소드</a><a href="#arms">무기고</a><a href="#campus">캠퍼스</a><a href="#wild">마경</a><a href="#year">교육과정</a></nav></div></header>
 <main>
 <section class="page sc hero" id="p-home"><div class="bg"></div><div class="w">
   <div><h1 id="logo" aria-label="에고소드 아카데미에 입학했다"></h1><p>모든 학생이 저마다의 에고 소드를 지닌 아카데미.<br>오늘, 당신이 이 문을 지난다.</p>
@@ -176,8 +180,9 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
 <section class="page sc" id="p-campus"><div class="bg"></div><div class="w ph"><h2>캠퍼스</h2><span class="blade"></span><p>지도의 이름표를 누르면 그곳의 모습을 볼 수 있어요.</p></div>
   <div class="w cmp"><div class="cm fr"><div class="cs" id="cs" tabindex="0" role="group" aria-label="캠퍼스 지도"><div class="ci"><img src="img/campus/map.webp" width="1216" height="832" alt="위에서 내려다본 아카데미"><div id="pins"></div></div></div></div>
   <div class="cp fr"><button id="cBig" aria-label="그림 크게 보기"><img id="cImg" width="1216" height="832" alt=""></button><div class="ct" aria-live="polite"><h3 id="cN"></h3><p id="cD"></p></div></div></div></section>
+<section class="page sc" id="p-wild"><div class="wh sc"><div class="bg"></div><div class="w ph"><h2>마경</h2><span class="blade"></span><p>검은 해가 뜨는 땅. 마왕의 간부들은 이곳의 마물을 거느리고 온다.</p></div></div><div class="w mbs" id="mbs"></div></section>
 <section class="page sc" id="p-year"><div class="bg"></div><div class="w ph"><h2>교육과정</h2><span class="blade"></span><p>3월의 측정부터 이듬해 2월의 졸업까지, 1년 과정. 아카데미의 한 해는 한 자루 검을 닮았다.</p></div>
-  <div class="w"><div class="year"><div class="sw" aria-hidden="true"><i class="bd"></i><i class="gr"></i><i class="gd"></i><i class="pm"></i></div><ol><li class="mo"><time><b>3</b>월</time><h3>입학식과 측정</h3><p>대강당의 수정에 손을 올리고 자기 능력을 떠올린다. 능력과 속성이 어울릴수록 수정이 환하게 빛난다.</p></li><li class="mo"><time><b>4</b>월</time><h3>에고학 입문</h3><p>에고가 무엇인지, 왜 주인을 고르는지 배운다. 숙제는 매일 밤 검과 대화하기.</p></li><li class="mo"><time><b>5</b>월</time><h3>공명 훈련</h3><p>검과 호흡을 맞춰 속성을 끌어낸다. 첫 모의 대련도 이달에 열린다.</p></li><li class="mo"><time><b>6</b>월</time><h3>1학기 시험</h3><p>2대2 토너먼트. 짝은 제비뽑기로 정한다. 두 사람은 물론, 두 자루의 검도 호흡이 맞아야 한다.</p></li><li class="mo"><time><b>7</b>월</time><h3>마족령 경계 답사</h3><p>교수의 인솔로 경계까지 나간다. 마족의 에고 소드를 멀리서 보게 될지도 모른다.</p></li><li class="mo"><time><b>8</b>월</time><h3>여름 방학</h3><p>학교에 남아도, 떠나도 좋다. 검과 단둘이 보내는 가장 긴 시간.</p></li><li class="mo hot fr"><time><b>9</b>월</time><h3>쟁탈제 예선</h3><p>에고 소드를 걸고 싸울 사람만 이름을 올린다. 조별 대련으로 본선에 오를 학생을 가린다.</p></li><li class="mo hot fr"><time><b>10</b>월</time><h3>쟁탈제 본선</h3><p>투기장에서 일대일로 겨루고, 이기면 상대의 검을 가져온다. 전교생과 바깥 손님까지 지켜보는, 한 해의 가장 큰 행사.</p></li><li class="mo"><time><b>11</b>월</time><h3>재측정</h3><p>검이 바뀐 학생은 수정 앞에서 새 검과의 상성을 다시 잰다. 빼앗은 검과 친해지는 달.</p></li><li class="mo"><time><b>12</b>월</time><h3>2학기 시험</h3><p>4대4 토너먼트. 함께 싸울 세 명을 직접 모은다. 한 해 동안 누구와 가까워졌는지가 드러난다.</p></li><li class="mo"><time><b>1</b>월</time><h3>겨울 합숙</h3><p>희망하는 학생만 남는다. 이레네 교수가 직접 상대해 준다는 소문이 있다.</p></li><li class="mo"><time><b>2</b>월</time><h3>졸업식</h3><p>졸업생은 자기 검의 이름을 대강당에 새기고 떠난다.</p></li></ol></div></div>
+  <div class="w"><div class="year"><div class="sw" aria-hidden="true"><i class="bd"></i><i class="gr"></i><i class="gd"></i><i class="pm"></i></div><ol><li class="mo"><time><b>3</b>월</time><h3>입학식과 측정</h3><p>대강당의 수정에 손을 올리고 자기 능력을 떠올린다. 능력과 속성이 어울릴수록 수정이 환하게 빛난다.</p></li><li class="mo"><time><b>4</b>월</time><h3>에고학 입문</h3><p>에고가 무엇인지, 왜 주인을 고르는지 배운다. 숙제는 매일 밤 검과 대화하기.</p></li><li class="mo"><time><b>5</b>월</time><h3>공명 훈련</h3><p>검과 호흡을 맞춰 속성을 끌어낸다. 첫 모의 대련도 이달에 열린다.</p></li><li class="mo"><time><b>6</b>월</time><h3>1학기 시험</h3><p>직접 고른 짝과 마경 입구로 들어가 해 질 때까지 마물을 잡는다. 많이 잡은 조가 1등. 그 숲에서 길 잃은 학생을 만났다는 소문이 있다.</p></li><li class="mo"><time><b>7</b>월</time><h3>마족령 경계 답사</h3><p>교수의 인솔로 경계까지 나간다. 마족의 에고 소드를 멀리서 보게 될지도 모른다.</p></li><li class="mo"><time><b>8</b>월</time><h3>여름 방학</h3><p>학교에 남아도, 떠나도 좋다. 검과 단둘이 보내는 가장 긴 시간.</p></li><li class="mo hot fr"><time><b>9</b>월</time><h3>쟁탈제 예선</h3><p>에고 소드를 걸고 싸울 사람만 이름을 올린다. 조별 대련으로 본선에 오를 학생을 가린다.</p></li><li class="mo hot fr"><time><b>10</b>월</time><h3>쟁탈제 본선</h3><p>투기장에서 일대일로 겨루고, 이기면 상대의 검을 가져온다. 전교생과 바깥 손님까지 지켜보는, 한 해의 가장 큰 행사.</p></li><li class="mo"><time><b>11</b>월</time><h3>재측정</h3><p>검이 바뀐 학생은 수정 앞에서 새 검과의 상성을 다시 잰다. 빼앗은 검과 친해지는 달.</p></li><li class="mo"><time><b>12</b>월</time><h3>2학기 시험</h3><p>4대4 토너먼트. 함께 싸울 세 명을 직접 모은다. 한 해 동안 누구와 가까워졌는지가 드러난다.</p></li><li class="mo"><time><b>1</b>월</time><h3>겨울 합숙</h3><p>희망하는 학생만 남는다. 이레네 교수가 직접 상대해 준다는 소문이 있다.</p></li><li class="mo"><time><b>2</b>월</time><h3>졸업식</h3><p>졸업생은 자기 검의 이름을 대강당에 새기고 떠난다.</p></li></ol></div></div>
   <div class="sc war"><div class="bg"></div><div class="w"><h2>쟁탈제</h2><span class="blade"></span><p class="ld">에고 소드를 걸고 겨루는, 일 년에 단 한 번의 대회.</p><ol class="stp fr"><li><time>9월 첫 주</time><h3>이름을 건다</h3><p>참가하려면 자기 에고 소드를 내걸어야 한다.</p></li><li><time>9월</time><h3>예선</h3><p>조별 대련. 조마다 이긴 학생만 본선에 오른다.</p></li><li><time>10월</time><h3>본선</h3><p>투기장에서 일대일. 이긴 쪽이 상대의 검을 가져온다.</p></li><li><time>그 뒤</time><h3>검의 마음</h3><p>빼앗은 검은 전 주인을 그리워한다. 친해지기 전까지는 제힘을 내주지 않는다.</p></li></ol><p class="oath">검은 빼앗을 수 있어도, 마음은 빼앗을 수 없다.</p></div></div>
   <div class="cls"><div class="w"><h2>하루 수업</h2><span class="blade"></span><div class="day" id="day"></div></div></div></section>
 </main>
@@ -236,10 +241,10 @@ $('cover').innerHTML=`<div class="pic">${stack('cover')}</div>`+crn();$('logo').
 const PIC=$('cover').firstChild.children,LG=$('logo').children,ROOT=document.documentElement.style;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(document.hidden||page!=='home'||dlg.open)return;const n=(cv+1)%5;if(!PIC[n].complete||!LG[n].complete)return;for(const S of[PIC,LG]){S[n].className='on';S[cv].className=''}cv=n;ROOT.setProperty('--cv',CV[n][4])},1000);
 
-let page='home';const PG=['home','swords','arms','campus','year'];
+let page='home';const PG=['home','swords','arms','campus','wild','year'];
 function route(){page=location.hash.slice(1);if(!PG.includes(page))page='home';PG.forEach(p=>$('p-'+p).classList.toggle('on',p===page));
  document.querySelectorAll('nav a').forEach(a=>{const o=a.hash==='#'+page;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- ROOT.setProperty('--cv',page==='home'?CV[cv][4]:page==='year'||page==='arms'?'#ffb648':'#c9d3e8');scrollTo(0,0);if(page==='campus'){const s=$('cs');s.scrollLeft=(s.scrollWidth-s.clientWidth)/2}}
+ ROOT.setProperty('--cv',page==='home'?CV[cv][4]:page==='wild'?'#ff4a62':page==='year'||page==='arms'?'#ffb648':'#c9d3e8');scrollTo(0,0);if(page==='campus'){const s=$('cs');s.scrollLeft=(s.scrollWidth-s.clientWidth)/2}}
 addEventListener('hashchange',route);
 
 const half=(p,s,o,k)=>`<button class="hf ${o?'r':'l'}" data-k="${k}"${o?' data-o':''}><span class="pn"><span class="im"><img src="${src(p,'tall')}" alt="" width="520" height="832" loading="lazy"></span></span><span class="nm"><b>${p[1]}</b><small>${s}</small></span></button>`;
@@ -272,6 +277,18 @@ function spot(k){const c=CP.find(c=>c[0]===k);$('cImg').src=`img/campus/${k}.web
 $('pins').onclick=e=>{const b=e.target.closest('.pin');if(b)spot(b.dataset.c)};spot('hall');
 $('cBig').onclick=()=>{$('lbImg').src=$('cImg').src;$('lbImg').alt=$('cImg').alt;$('lb').showModal()};
 document.querySelectorAll('.cmp>.fr').forEach(e=>e.insertAdjacentHTML('beforeend',crn()));
+
+/* 마경 */
+$('mbs').innerHTML=[['wolf','칼등늑대','등에 부러진 검이 박힌 늑대. 떼로 몰려온다.','마경 입구에서 가장 흔한 마물'],
+['mino','미노타우로스','불타는 갈기와 거대한 도끼. 한번 달리면 멈추지 않는다.','마경 입구'],
+['reaper','사신','청록 불꽃을 품은 해골. 등불이 켜진 밤에 나타난다.','모르가나가 거느린다'],
+['ink','먹물 악마','온몸이 눈인 검은 덩어리. 베어도 녹았다가 다시 뭉친다.','므네아가 거느린다'],
+['wyvern','와이번','보랏빛 불을 뿜으며 첨탑 위를 맴돈다.','제미나가 거느린다'],
+['lava','용암 거인','느리지만 단단하다. 발자국마다 땅이 녹는다.','바르칸이 거느린다'],
+['exec','처형인','쇠가면을 쓰고 말없이 다가온다. 검을 쥔 자부터 노린다.','마왕이 거느린다'],
+['dark','어둠 기사','마왕의 오른팔. 빼앗은 검들을 등 뒤에 띄우고 다닌다.','마왕이 거느린다']].map(m=>`<button class="mb fr" data-m="${m[0]}" data-n="${m[1]}"><img src="img/mob/${m[0]}.webp" width="1216" height="832" alt="" loading="lazy"><span class="mt"><b>${m[1]}</b><span>${m[2]}</span><small>${m[3]}</small></span></button>`).join('');
+$('mbs').onclick=e=>{const b=e.target.closest('.mb');if(b){$('lbImg').src=`img/mob/${b.dataset.m}.webp`;$('lbImg').alt=b.dataset.n;$('lb').showModal()}};
+document.querySelectorAll('.mb').forEach(e=>e.insertAdjacentHTML('beforeend',crn()));
 
 /* 하루 수업 */
 $('day').innerHTML=[['space','오전 · 이론','에고학','에고가 태어나는 법, 주인을 고르는 법, 등을 돌리는 법.'],['perse','오후 · 실기','전투 실기','학생 전원이 한꺼번에 덤벼도 된다. 아직 이긴 학생은 없다.'],['chrono','한 달에 한 번','학장 특강','오래된 검들의 이야기. 졸업한 뒤에야 뜻을 알게 된다고 한다.']].map(([k,t,n,p])=>{const o=O[k],d=D.find(d=>d[0]===k);return `<button class="tc fr" data-k="${k}" data-o style="--c:${d[4]}"><img src="${src(o,'tall')}" alt="" width="520" height="832" loading="lazy"><span><small>${t}</small><h3>${n}</h3><small>${o[1]} ${o[2]}</small><p>${p}</p></span>${crn()}</button>`}).join('');
