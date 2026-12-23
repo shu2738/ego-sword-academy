@@ -31,10 +31,11 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;text-decoration:none;font-weight:700;background:color-mix(in srgb,var(--cv) 42%,#fff);color:#0a0a12}
 .btn:hover{background:#fff}.btn.g{background:#0a0a0eb3;color:var(--tx);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cv) 65%,#fff),inset 0 0 0 4px var(--blk),inset 0 0 0 5px color-mix(in srgb,var(--cv) 40%,transparent)}.btn.g:hover{background:color-mix(in srgb,var(--cv) 28%,var(--blk))}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.sc{position:relative;isolation:isolate}.sc>.bg{position:absolute;inset:0;z-index:-1;background:var(--im) 50% var(--py,40%)/cover}.sc>.bg::after{content:"";position:absolute;inset:0;background:var(--sh)}
+.sc{position:relative;isolation:isolate}/* 배경은 그림 없이 어두운 단색과 옅은 빛 하나만 */
+.sc>.bg{position:absolute;inset:0;z-index:-1;background:var(--pl,none)}
 
 /* 첫 화면 */
-.hero{--im:url(img/bg_gate.webp);--py:30%;--sh:linear-gradient(90deg,#070a14d9,#070a1470 55%,#070a1499),linear-gradient(#070a1400 60%,#070a14)}
+.hero{--pl:radial-gradient(46% 70% at 74% 48%,color-mix(in srgb,var(--cv) 17%,transparent),transparent);}
 .hero .w{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;min-height:calc(100svh - 62px);padding-top:44px;padding-bottom:44px}
 .hero h1{position:relative;width:min(620px,100%);aspect-ratio:1106/386;margin-left:-14px}.hero h1 img{position:absolute;inset:0;width:100%;height:100%;opacity:0}.hero h1 img.on{opacity:1}
 .hero p{font:700 20px/1.9 var(--serif);max-width:28em;margin:26px 0 32px;text-shadow:0 1px 10px #070a14}
@@ -53,8 +54,8 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .tools input{width:260px;min-height:46px;padding:0 16px;border:1px solid #c9d3e84d;border-radius:0;background:#0a0a0ecc;color:var(--tx);font:inherit}.tools input::placeholder{color:var(--mu)}
 
 /* 에고 소드와 주인 */
-.hall{--im:url(img/bg_hall.webp);--py:12%;--sh:linear-gradient(#070a14b3,#070a1466 45%)}#p-swords>.bg{height:900px;bottom:auto}
-.band{padding:34px 0 84px}.band.m{--im:url(img/bg_demon.webp);--py:50%;--sh:#1a060a73;padding:150px 0 160px;margin-top:-40px}.band.m>.bg{-webkit-mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent)}#p-swords>.bg{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.hall{--pl:radial-gradient(62% 620px at 50% 0,#18213d,transparent);}#p-swords>.bg{height:900px;bottom:auto}
+.band{padding:34px 0 84px}.band.m{--pl:#17080c;padding:120px 0 120px;margin-top:-20px}.band.m>.bg{-webkit-mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#0003 90px,#000b 230px,#000 340px,#000 calc(100% - 260px),transparent)}#p-swords>.bg{-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
 .band h3{font-size:30px;text-align:center}.band .blade{width:min(360px,80%);margin:8px auto 40px}
 .prs{display:flex;flex-wrap:wrap;justify-content:center;gap:56px 34px}.prs .pr{width:calc((100% - 68px)/3)}
 /* 한 쌍은 검으로 비스듬히 벤 두 조각: 왼쪽 위가 에고 소드, 오른쪽 아래가 주인. 사이는 정말로 비어 있다 */
@@ -75,12 +76,10 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .none{color:var(--mu);padding:20px 0 110px;text-align:center}
 
 /* 무기고: 횃불을 따라 방에서 방으로. 무기 크기는 모든 방에서 같은 비율(--k = 1cm) */
-#p-arms{--k:2.75px;background:#0b0705}
-.gate{--im:url(img/bg_arm_hall.webp);--py:55%;--sh:linear-gradient(#070a1466,#0b070533 45%,#0b0705);--bc:#ffbe6e;min-height:min(640px,82svh);display:flex;align-items:center}.gate .ph{width:100%;padding-block:40px 90px;text-shadow:0 2px 18px #000,0 0 40px #000}.gate h2{font-size:clamp(44px,6vw,76px)}.gate p{color:#fff}
-.room{--bc:#ffbe6e;--sh:linear-gradient(#0b0705,#0b070526 16%,#0b070500 60%,#0b070599 90%,#0b0705);padding:70px 0 96px;overflow:hidden}
+#p-arms{--k:2.75px;background:#0a090b}
+.gate{--pl:radial-gradient(62% 100% at 50% 0,#231c14,transparent);--bc:#ffbe6e;display:flex;align-items:center}.gate .ph{width:100%;padding-block:84px 44px;text-shadow:0 2px 18px #000,0 0 40px #000}.gate h2{font-size:clamp(44px,6vw,76px)}.gate p{color:#fff}
+.room{--bc:#ffbe6e;padding:46px 0 58px;overflow:hidden}
 .room h3{font-size:32px;text-align:center;text-shadow:0 2px 12px #000,0 0 30px #000}.room .blade{width:min(360px,80%);margin:8px auto 34px}
-.fire{position:absolute;z-index:-1;inset:0;background:radial-gradient(38% 60% at var(--fx,50%) 42%,#ff9a3a3d,transparent);animation:fl 3.4s infinite}
-@keyframes fl{0%,100%{opacity:.55}18%{opacity:.95}31%{opacity:.6}52%{opacity:1}70%{opacity:.7}84%{opacity:.92}}
 .it{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:none;text-align:center}
 .it img{display:block;flex:none;max-width:none;width:calc(var(--w)*var(--k));height:calc(var(--l)*var(--k));filter:drop-shadow(5px 9px 5px #000c);transition:filter .18s,transform .18s}
 .it:hover img,.it:focus-visible img{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 20px var(--c)) drop-shadow(5px 9px 5px #000c);transform:translateY(-5px)}
@@ -88,29 +87,29 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .pl::before,.pl::after{content:"";position:absolute;left:0;right:0;height:2px;background:color-mix(in srgb,var(--c) 60%,#fff);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}.pl::before{top:0}.pl::after{bottom:0}
 .pl b{display:block;font:700 19px/1.4 'Noto Serif KR',serif;letter-spacing:.04em;color:#fff}.pl small{display:block;font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--c) 62%,#fff)}
 /* 1 검의 벽: 속성 깃발 위에 건다 */
-.r1{--im:url(img/bg_arm_wall.webp);--py:58%}.hang{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 26px}
+.r1{}.hang{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 26px}
 .hang .it{width:128px}.hang .cl{position:relative;display:flex;justify-content:center;width:100%;height:calc(142*var(--k));padding-top:26px;filter:drop-shadow(0 8px 9px #000b)}
 .hang .cl::before{content:"";position:absolute;inset:6px 0 0;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);background:linear-gradient(90deg,#0007,transparent 16% 40%,#ffffff14 50%,transparent 62% 84%,#0007),linear-gradient(color-mix(in srgb,var(--c) 46%,#120c12),color-mix(in srgb,var(--c) 20%,#0c080c))}
 .hang .cl::after{content:"";position:absolute;left:-9px;right:-9px;top:0;height:9px;background:linear-gradient(#a8a39c,#4a453f 55%,#1d1a17);border-radius:5px}
 .hang .cl img{position:relative}.hang .pl{margin-top:14px}
 /* 2, 3 바닥에 세운 무기 */
-.r2{--im:url(img/bg_arm_vault.webp);--py:75%}.r3{--im:url(img/bg_arm_long.webp);--py:85%}
+.r2{}.r3{}
 .stand{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:44px 48px}
 .stand .it{min-width:150px}.stand .it img{margin-bottom:-9px;z-index:1;position:relative}
-.bs{position:relative;display:block;width:100%;min-width:150px;max-width:230px;padding:20px 12px 16px;background:linear-gradient(90deg,#0009,transparent 20% 80%,#0009),url(img/bg_arm_wall.webp) 30% 58%/900px;box-shadow:0 22px 30px -6px #000}
-.bs::before{content:"";position:absolute;left:-9px;right:-9px;top:0;height:13px;background:linear-gradient(#a08766,#4a3a28);box-shadow:0 3px 6px #000a}.bs::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:9px;background:linear-gradient(#6d5a43,#2c2118)}.bs .pl{width:max-content;margin:0 auto 6px}
+.bs{position:relative;display:block;width:100%;min-width:150px;max-width:230px;padding:20px 12px 16px;background:#17151a;box-shadow:0 22px 30px -6px #000}
+.bs::before{content:"";position:absolute;left:-9px;right:-9px;top:0;height:13px;background:#3a363f}.bs::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:9px;background:#2a272e}.bs .pl{width:max-content;margin:0 auto 6px}
 /* 4 단검 진열장 */
-.r4{--im:url(img/bg_arm_way.webp);--py:60%}
-.box{width:min(760px,100%);margin:auto;padding:22px;background:linear-gradient(135deg,#6b4526,#3a2110 40%,#54331a 70%,#2a170a);box-shadow:inset 0 0 0 1px #b98c55,0 34px 60px #000d}
-.box>div{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:30px 20px;padding:56px 20px 34px;background:linear-gradient(#3a041280,#2a030d59),url(img/bg_arm_velvet.webp) 50%/cover;box-shadow:inset 0 0 0 2px #d9ab62,inset 0 0 0 5px #3a1a10,inset 0 14px 40px 6px #000c}
+.r4{}
+.box{width:min(760px,100%);margin:auto;padding:22px;background:#141217;box-shadow:inset 0 0 0 1px #8b7449}
+.box>div{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:30px 20px;padding:56px 20px 34px;background:linear-gradient(#3a0b18,#26070f);box-shadow:inset 0 0 0 1px #8b744980}
 .box .it{gap:20px}
 /* 5 봉인의 제단 */
-.r5{--im:url(img/bg_arm_altar.webp);--py:62%;--sh:linear-gradient(#0b0705,#070a1426 18%,#070a1400 60%,#0b0705cc 92%,#0b0705);--bc:#9fd2ff;padding-bottom:130px}
-.seal{display:flex;flex-wrap:wrap;justify-content:center;gap:50px clamp(60px,24vw,380px);padding-top:120px}.seal .it{gap:26px}.seal .it::before{content:"";position:absolute;left:50%;bottom:64px;width:190px;height:44px;margin-left:-95px;border:2px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:50%;box-shadow:0 0 22px var(--c),inset 0 0 22px var(--c);opacity:.75}.seal .it img{animation:up 4.5s ease-in-out infinite}.seal .it+.it img{animation-delay:-2s}
+.r5{--bc:#9fd2ff;}
+.seal{display:flex;flex-wrap:wrap;justify-content:center;gap:50px clamp(60px,24vw,380px);padding-top:44px}.seal .it{gap:26px}.seal .it::before{content:"";position:absolute;left:50%;bottom:64px;width:190px;height:44px;margin-left:-95px;border:2px solid color-mix(in srgb,var(--c) 70%,#fff);border-radius:50%;box-shadow:0 0 22px var(--c),inset 0 0 22px var(--c);opacity:.75}.seal .it img{animation:up 4.5s ease-in-out infinite}.seal .it+.it img{animation-delay:-2s}
 @keyframes up{50%{translate:0 -12px}}
 
 /* 교육과정: 한 해가 한 자루 검 */
-#p-year{--im:url(img/bg_gate.webp);--py:24%;--sh:linear-gradient(#070a1499,#070a14b3 60%,#070a14)}#p-year>.bg{height:760px;bottom:auto}
+#p-year{--pl:radial-gradient(62% 620px at 50% 0,#18213d,transparent);}#p-year>.bg{height:760px;bottom:auto}
 .year{--bl:46px;position:relative;max-width:1120px;margin:0 auto;padding:172px 0 150px}
 .sw{position:absolute;left:50%;top:0;bottom:0;width:var(--bl);margin-left:calc(var(--bl)/-2)}
 .sw .gr{position:absolute;left:50%;top:26px;width:16px;height:92px;margin-left:-8px;background:repeating-linear-gradient(160deg,#6f7ea6 0 6px,#39446a 6px 10px)}
@@ -121,7 +120,7 @@ nav a:hover,nav a.on{color:#fff}nav a.on{font-weight:700}nav a.on::after{content
 .mo::after{content:"";position:absolute;top:19px;right:-64px;width:52px;height:3px;background:var(--silver);clip-path:polygon(0 50%,100% 0,100% 100%)}.mo:nth-child(even)::after{right:auto;left:-64px;transform:scaleX(-1)}
 .mo time{font:800 17px/1 var(--serif);color:var(--mu)}.mo time b{font-size:40px;color:#fff;margin-right:2px}.mo h3{font-size:23px;margin:8px 0 6px}.mo p{color:#d3daea}
 .mo.hot{--fc:#ffb648;padding:26px 28px 28px;margin-block:12px 46px!important}.mo.hot time,.mo.hot time b{color:#ffcf7d}.mo.hot::after{top:44px;background:#ffcf7d}
-.war{--im:url(img/bg_arena.webp);--py:48%;--sh:linear-gradient(#070a14,#1a110766 20%,#1a110799 66%,#070a14);--bc:#ffb648;padding:150px 0 130px}
+.war{--pl:radial-gradient(50% 42% at 50% 42%,#2a1c0a,transparent);--bc:#ffb648;padding:150px 0 130px}
 .war h2{font-size:clamp(38px,5vw,64px);text-align:center}.war .ld{text-align:center;font-size:18px;color:#fbeedb}
 .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:54px;--fc:#ffb648;--cs:60px;--co:-14px;padding:12px}.stp li{padding:28px 24px 30px;border-left:1px solid #ffb64838}.stp li:first-of-type{border:0}.stp time{font-size:15px;color:#ffcf7d}.stp h3{font-size:24px;margin:4px 0 8px}.stp p{color:#eadfce}
 .oath{text-align:center;font:800 clamp(20px,2.4vw,28px)/1.7 var(--serif);margin-top:60px;text-shadow:0 1px 14px #1a1107}
@@ -146,11 +145,11 @@ dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 16px;margin:18p
 @media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:26px;padding-top:26px;padding-bottom:50px}.cover{justify-self:center;width:min(330px,86%)}.emo{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:640px){.w{padding-inline:18px}.top b{display:none}.top .w{padding:0 4px}nav{margin:auto;gap:0}nav a{padding:10px 9px}.hero p{font-size:18px}.hero .btn{flex:1;padding:0 12px;white-space:nowrap}
  .ph{padding-top:46px;padding-bottom:36px}.ph p{font-size:16px}.tools input{width:100%}.prs{gap:48px;padding-inline:8px}.prs .pr{width:100%}
- #p-arms{--k:1.75px}.gate{min-height:420px}.room{padding:50px 0 70px}.room h3{font-size:27px}.hang{gap:34px 12px}.hang .it{width:calc((100% - 24px)/3)}.hang .cl{padding-top:20px}.pl{min-width:0;padding:7px 4px 8px}.pl b{font-size:17px;letter-spacing:0}
+ #p-arms{--k:1.75px}.gate{--pl:radial-gradient(62% 100% at 50% 0,#231c14,transparent);}.room{padding:34px 0 44px}.room h3{font-size:27px}.hang{gap:34px 12px}.hang .it{width:calc((100% - 24px)/3)}.hang .cl{padding-top:20px}.pl{min-width:0;padding:7px 4px 8px}.pl b{font-size:17px;letter-spacing:0}
  .stand{gap:40px 26px}.stand .it,.bs{min-width:138px}.bs{max-width:160px}.box{padding:12px}.box>div{padding:44px 10px 26px}.box .it{width:42%}.seal{padding-top:60px;gap:40px 84px}.seal .it::before{width:124px;height:32px;margin-left:-62px}
  .year{--bl:26px;padding-top:120px}.sw{left:13px}.sw .gr{height:50px;width:12px;margin-left:-6px}.sw .pm{width:34px;height:34px;margin-left:-17px}.sw .gd{top:64px;width:110px;height:34px;margin-left:-55px}.sw .bd{top:84px}
  .mo,.mo:nth-child(even){width:auto;margin:0 0 0 56px;text-align:left;padding-bottom:34px}.mo+.mo{margin-top:0}.mo::after,.mo:nth-child(even)::after{left:-28px;right:auto;width:22px;transform:scaleX(-1)}.mo.hot{padding:20px 20px 22px;margin-block:4px 40px!important}
- .stp{grid-template-columns:1fr}.stp li{border-left:0!important;padding:18px 16px}.stp li+li{border-top:1px solid #ffb64838}.war{padding:100px 0}
+ .stp{grid-template-columns:1fr}.stp li{border-left:0!important;padding:18px 16px}.stp li+li{border-top:1px solid #ffb64838}.war{--pl:radial-gradient(50% 42% at 50% 42%,#2a1c0a,transparent);padding:100px 0}
  .emo{grid-template-columns:repeat(4,minmax(0,1fr))}.inf{grid-template-columns:1fr;padding:10px 8px 22px}.inf>img{display:none}.nx{padding:0 6px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -234,7 +233,7 @@ const pair=d=>{const o=O[d[0]];return `<div class="pr" style="--c:${d[4]}">${hal
 /* 무기고: 종류별로 방을 나눈다 */
 const plate=d=>`<span class="pl"><b>${d[1]}</b><small>${d[5]}</small></span>`;
 const item=(k,m)=>{const d=D.find(d=>d[0]===k),[l,a]=L[k],i=`<img src="${src(d,'weapon')}" alt="" loading="lazy">`;return `<button class="it" data-k="${k}" style="--c:${d[4]};--l:${l};--w:${(l*a).toFixed(1)}">${m==='hang'?`<span class="cl">${i}</span>${plate(d)}`:m==='stand'?`${i}<span class="bs">${plate(d)}</span>`:i+plate(d)}</button>`};
-$('rooms').innerHTML=[['r4','s','소형 무기','box','venom morphe twin gaien'],['r5','s','','seal','space lich'],['r1','m','중형 무기','hang','lil shade erin glacia aqua astra perse lethe'],['r2','l','대형 무기','stand','igni gravi bloodia magma'],['r3','l','','stand','volt zephy silva chrono']].map(([c,z,t,m,ks])=>{const s=ks.split(' ').map(k=>item(k,m)).join('');return `<div class="sc room ${c}" data-z="${z}"><div class="bg"></div>${c==='r5'?'':'<i class="fire"></i>'}<div class="w">${t?`<h3>${t}</h3><span class="blade"></span>`:''}<div class="${m}">${m==='box'?`<div>${s}</div>`:s}</div></div></div>`}).join('');
+$('rooms').innerHTML=[['r4','s','소형 무기','box','venom morphe twin gaien'],['r5','s','','seal','space lich'],['r1','m','중형 무기','hang','lil shade erin glacia aqua astra perse lethe'],['r2','l','대형 무기','stand','igni gravi bloodia magma'],['r3','l','','stand','volt zephy silva chrono']].map(([c,z,t,m,ks])=>{const s=ks.split(' ').map(k=>item(k,m)).join('');return `<div class="sc room ${c}" data-z="${z}"><div class="bg"></div>${c==='r5'?'':''}<div class="w">${t?`<h3>${t}</h3><span class="blade"></span>`:''}<div class="${m}">${m==='box'?`<div>${s}</div>`:s}</div></div></div>`}).join('');
 
 const size=z=>{document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===z));document.querySelectorAll('.room').forEach(e=>e.hidden=z!=='all'&&e.dataset.z!==z)};
 $('sizes').innerHTML=[['all','전체'],['s','소형'],['m','중형'],['l','대형']].map(([k,t])=>`<button class="chip" data-s="${k}">${t}</button>`).join('');$('sizes').onclick=e=>{const b=e.target.closest('[data-s]');if(b)size(b.dataset.s)};size('all');
